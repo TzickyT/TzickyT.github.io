@@ -961,7 +961,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
       c.addEventListener('keydown',function(e){if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCreator(s,c);}});
     }if(big){var art=(s.lgbtq===true||s.lgbtqContent===true)?'group':s.g===1?'female':s.g===2?'male':'';if(art)c.setAttribute('data-promote-art',art);c.appendChild(body);}return c;
   }
-  var PS=5,filter='all',sort=null,page=1,platform='all',searchText='',lgbtqOnly=false;
+  var PS=6,filter='all',sort=null,page=1,platform='all',searchText='',lgbtqOnly=false;
   function platformMatches(s,p){return p==='all'||(p==='twitch'&&!!s.name)||(p==='kick'&&!!s.kick)||(p==='youtube'&&!!s.yt);}
   function statBlock(s){
     var box=mk('div','platform-stats'),fmt=function(n){return Number(n).toLocaleString('en-US')};
