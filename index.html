@@ -1061,7 +1061,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
   }
   renderGames();
   /* Live data from the sync Worker (falls back to the CSV snapshot if not set up or offline) */
-  var SYNC=window.TZ_API='REPLACE_WITH_SYNC_WORKER_URL';
+  var SYNC=window.TZ_API='https://tzickyt-sync.tzickyt.workers.dev';
   window.TZ={streamers:function(){return STREAMERS;},games:function(){return GAMES;}};
   function linkify(s){return s.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
   var blogItems=[],blogPage=1,blogPageSize=5;

@@ -4,7 +4,7 @@ compatibility_date = "2025-01-01"
 
 [[kv_namespaces]]
 binding = "KV"
-id = "PASTE_YOUR_KV_NAMESPACE_ID"
+id = "29891951744f40ee81a87a10866840ed"
 
 [triggers]
 crons = ["*/5 * * * *", "5 */3 * * *"]
