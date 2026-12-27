@@ -1172,7 +1172,7 @@ R.appendChild(document.getElementById('cf-tpl').content.cloneNode(true));
 var done=false;
 function initCF(){if(done)return;done=true;
 
-const CLIP_API='REPLACE_WITH_YOUR_WORKER_URL';
+const CLIP_API='https://tzickyt-clips.tzickyt.workers.dev';
 const $=id=>R.getElementById(id);let mode="category",sortBy="newest",clips=[],selId=null,items=[],reqN=0;const sel={category:null,streamer:null};
 const FB="https://static-cdn.jtvnw.net/ttv-static/404_preview-320x180.jpg",AV="https://static-cdn.jtvnw.net/jtv_user_pictures/xarth/404_user_300x300.png";
 const call=(fn,...args)=>{if(CLIP_API.indexOf('http')!==0)return Promise.reject(new Error('Clip Finder is not connected yet: set the Worker URL in the site.'));
@@ -1304,5 +1304,7 @@ function start(){if(location.hash!=='#admin')return;if(A.indexOf('http')!==0){ro
 start();addEventListener('hashchange',start);
 })();
 </script>
+<style>html:not(.tz-live) .avwrap .live{display:none!important}html:not(.tz-live) .avwrap .avatar{border-color:#a477ed!important}</style>
+<script>(function(){function check(){fetch('https://tzickyt-sync.tzickyt.workers.dev/live').then(function(r){return r.json();}).then(function(L){document.documentElement.classList.toggle('tz-live',!!(L.tzickyt&&L.tzickyt.live));}).catch(function(){document.documentElement.classList.remove('tz-live');});}check();setInterval(check,300000);})();</script>
 </body>
 </html>

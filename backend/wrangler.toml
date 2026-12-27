@@ -10,7 +10,7 @@ id = "29891951744f40ee81a87a10866840ed"
 crons = ["*/5 * * * *", "5 */3 * * *"]
 
 [vars]
-LOGINS = "weecetx,SilenceArsenal,ThePoundOfFlesh,CamiYami,mashleytoo,KONGSTYLE101,FruittyFazBear,gh05tm4n_,ForestOfWires,Kyootbot,Nicoco,peppseez,Phinxx,deathlyill,itsNoelRae,MiniDonbeE"
+LOGINS = "tzickyt,weecetx,SilenceArsenal,ThePoundOfFlesh,CamiYami,mashleytoo,KONGSTYLE101,FruittyFazBear,gh05tm4n_,ForestOfWires,Kyootbot,Nicoco,peppseez,Phinxx,deathlyill,itsNoelRae,MiniDonbeE"
 STEAM_IDS = "4508340,2073850,1203220,252950,1422450,282030,2427700,582660,264140,109500,3321460,2767030,3405340,29720,113400"
 # Recommended: only your own site may call the Worker. Remove the # and put your site address:
 # ALLOWED_ORIGIN = "https://your-site-address"
