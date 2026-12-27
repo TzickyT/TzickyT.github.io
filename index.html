@@ -882,8 +882,9 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     identity.appendChild(mk('p','creator-profile-status',status));
     if(s.v)identity.appendChild(mk('span','creator-profile-badge','✓ Verified'));
     if(s.lgbtq===true)identity.appendChild(mk('span','creator-profile-badge','LGBTQ+ · opt-in'));
+ if(s.lgbtqContent===true)identity.appendChild(mk('span','creator-profile-badge','LGBTQ+ content'));
     hero.appendChild(identity);
-    var art=s.lgbtq===true?'group':s.g===1?'female':s.g===2?'male':'';
+    var art=(s.lgbtq===true||s.lgbtqContent===true)?'group':s.g===1?'female':s.g===2?'male':'';
     if(art){
       var artBox=mk('div','creator-profile-art '+art),artImage=document.createElement('img');
       artBox.setAttribute('aria-hidden','true');artImage.alt='';
@@ -951,7 +952,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
       c.classList.add('creator-card-openable');c.tabIndex=0;c.setAttribute('aria-label','Open '+s.name+' profile');
       c.addEventListener('click',function(e){if(e.target.closest('a,button,summary,details'))return;openCreator(s,c);});
       c.addEventListener('keydown',function(e){if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openCreator(s,c);}});
-    }if(big){var art=s.lgbtq===true?'group':s.g===1?'female':s.g===2?'male':'';if(art)c.setAttribute('data-promote-art',art);c.appendChild(body);}return c;
+    }if(big){var art=(s.lgbtq===true||s.lgbtqContent===true)?'group':s.g===1?'female':s.g===2?'male':'';if(art)c.setAttribute('data-promote-art',art);c.appendChild(body);}return c;
   }
   var PS=9,filter='all',sort=null,page=1,platform='all',searchText='',lgbtqOnly=false;
   function platformMatches(s,p){return p==='all'||(p==='twitch'&&!!s.name)||(p==='kick'&&!!s.kick)||(p==='youtube'&&!!s.yt);}
@@ -967,7 +968,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
   function slist(){
     var l=STREAMERS.filter(function(s){
       return filter==='all'||(filter==='f'&&s.g===1)||(filter==='m'&&s.g===2)||
-      (filter==='lgbtq'&&s.lgbtq===true)||(filter==='live'&&s.live===true)||
+      (filter==='lgbtq'&&(s.lgbtq===true||s.lgbtqContent===true))||(filter==='live'&&s.live===true)||
       (filter==='offline'&&s.live!==true)||(filter==='verified'&&s.v===true)||
       (filter==='unverified'&&s.v!==true);
     });
@@ -993,7 +994,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     target.textContent='';target.classList.remove('has-player');
     if(!s)return;
     var banner=mk('div','spotlight-banner');
-    var art=s.lgbtq===true?'group':s.g===1?'female':s.g===2?'male':'';
+    var art=(s.lgbtq===true||s.lgbtqContent===true)?'group':s.g===1?'female':s.g===2?'male':'';
     if(art){
       var illustration=document.createElement('img');
       illustration.className='spotlight-illustration';illustration.alt='';
@@ -1271,7 +1272,7 @@ var siteRosterData={"apb":[{"name":"TzickyT","image":"tzickyt.jpg","description"
 var SCH={
 apbCharacters:{n:"APB characters",nw:{name:""},f:[["name","Name"],["image","Image filename"],["description","Story","area"]]},
 bdoCharacters:{n:"Black Desert characters",nw:{name:""},f:[["name","Name"],["className","Class"],["art","Artwork filename"],["icon","Icon filename"]]},
-streamers:{n:'Promoted streamers',nw:{name:'',g:1},f:[['name','Twitch name'],['g','Gender','sel:0:Not specified|1:Girl|2:Boy'],['bio','About','area'],['avatar','Profile picture URL or path'],['lgbtq','LGBTQ+ (creator opt-in)','chk'],['kick','Kick link'],['yt','YouTube link'],['tt','TikTok link'],['ig','Instagram link'],['tw','X link'],['discord','Discord link'],['steam','Steam link'],['linktree','Linktree link'],['deviantart','DeviantArt link'],['imvu','IMVU link'],['medal','Medal link'],['fol','Twitch followers'],['ytSubs','YouTube subscribers']]},
+streamers:{n:'Promoted streamers',nw:{name:'',g:1},f:[['name','Twitch name'],['g','Gender','sel:0:Not specified|1:Girl|2:Boy'],['bio','About','area'],['avatar','Profile picture URL or path'],['lgbtq','LGBTQ+ identity (creator opt-in)','chk'],['lgbtqContent','LGBTQ+ focused content','chk'],['kick','Kick link'],['yt','YouTube link'],['tt','TikTok link'],['ig','Instagram link'],['tw','X link'],['discord','Discord link'],['steam','Steam link'],['linktree','Linktree link'],['deviantart','DeviantArt link'],['imvu','IMVU link'],['medal','Medal link'],['fol','Twitch followers'],['ytSubs','YouTube subscribers']]},
 games:{n:'Games',nw:{t:''},f:[['t','Title'],['steam','Steam ID'],['ns','Not on Steam','chk'],['order','Order (1-3 take turns as featured, 4 and up are pinned)'],['genre','Genre'],['genres','Genres (comma separated)'],['img','Picture','img'],['url','Link'],['desc','Description','area'],['web','Website'],['wl','Website button text']]},
 posts:{n:'Blog',nw:{title:''},f:[['title','Title'],['date','Date (for example Mar 29, 2024)'],['img','Picture','img'],['text','Text (a blank line starts a new paragraph)','area']]},
 gallery:{n:'Gallery',nw:{section:'art'},f:[['img','Picture','img'],['section','Section','sel:art:My Work / Art|irl:IRL / Personal'],['alt','Description']]}};
@@ -1337,6 +1338,11 @@ function creatorAdminMerge(person,info){
  });
  return true;
 }
+function suggestLgbtqContent(p){
+ var bio=String(p.bio||'').toLowerCase();
+ return /\b(lgbtq(?:ia)?\+?|queer|pride)\s+(?:focused\s+)?(?:content|streams|videos|education|advocacy)\b/.test(bio)||
+ /\b(?:content|streams|videos)\s+(?:about|on|focused on|covering)\s+(?:lgbtq(?:ia)?\+?|queer|pride)(?:\s|[.,!]|$)/.test(bio);
+}
 function creatorAdminCards(){
  var h='<div class="atabs">'+Object.keys(SCH).map(function(k){return '<button data-t="'+k+'"'+(k===cur?' class="on"':'')+'>'+SCH[k].n+'</button>';}).join('')+'<button data-out="1">Log out</button></div>';
  h+='<div class="creator-admin-add"><label>Twitch username<input id="creator-new-name" placeholder="e.g. janifest" autocomplete="off"></label><button class="pri" data-create-creator="1">Save creator</button></div>';
@@ -1345,7 +1351,7 @@ function creatorAdminCards(){
   var image=p.avatarLocal||p.avatar;
   var pic=image?'<img src="'+esc(image)+'" alt="">':'<span>'+esc(String(p.name||'?').charAt(0).toUpperCase())+'</span>';
   return '<div class="it creator-admin-card" data-i="'+i+'"><details><summary><div class="creator-admin-avatar">'+pic+'</div><div><b>'+esc(p.name||'Unnamed creator')+'</b><small>Click to edit profile</small></div></summary><div class="creator-admin-fields">'+
-   SCH.streamers.f.map(function(f){return fld(p,f);}).join('')+
+   (suggestLgbtqContent(p)&&!p.lgbtqContent?'<p class="creator-admin-hint">Bio mentions LGBTQ+ content. Review the context before tagging. <button data-approve-content="1">Apply content tag</button></p>':'')+SCH.streamers.f.map(function(f){return fld(p,f);}).join('')+
    '<p><button class="pri" data-save="1">Save changes</button> <button data-refresh-creator="1">Save &amp; refresh details</button> <button data-a="del">Delete</button></p></div></details></div>';
  }).join('');
  h+='<p><button class="pri" data-save="1">Save list changes</button></p>';
@@ -1400,7 +1406,12 @@ function renderLogin(){root.innerHTML='<div class="it"><label>Password<input typ
   root.querySelector('#lg').onclick=go;root.querySelector('#pw').onkeydown=function(e){if(e.key==='Enter')go();};}
 function openApp(){return fetch(A+'/data',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Could not load saved content. Please try again.');return r.json();}).then(loadEditorContent).catch(function(e){root.innerHTML='<p class="am"></p>';msg(e.message);});}
 root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||busy)return;var it=b.closest('.it'),i=it?+it.dataset.i:-1,L=D[cur];
-  if(b.dataset.createCreator){addCreatorByName();}
+  if(b.dataset.approveContent&&i>=0){
+    L[i].lgbtqContent=true;
+    var check=it.querySelector('[data-k="lgbtqContent"]');if(check)check.checked=true;
+    b.parentElement.remove();msg('Content tag selected. Save changes to publish it.');
+  }
+  else if(b.dataset.createCreator){addCreatorByName();}
   else if(b.dataset.refreshCreator){if(i>=0)saveCreatorList(L[i].name);}
   else if(b.dataset.save&&cur==='streamers'){saveCreatorList(null);}
   else if(b.dataset.t){cur=b.dataset.t;renderApp();}
