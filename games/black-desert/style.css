@@ -1,0 +1,51 @@
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf)}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#101014;color:#f5efe4;font:16px/1.65 Poppins,"Segoe UI",sans-serif}
+a{color:inherit}button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #e6bb76;outline-offset:3px}
+.shell{width:min(1280px,calc(100% - 64px));margin:auto}
+.hero{min-height:clamp(420px,57vw,740px);display:flex;align-items:end;background:linear-gradient(90deg,rgba(13,12,16,.91),rgba(13,12,16,.35) 55%,transparent),linear-gradient(0deg,#101014,transparent 35%),url(media/hero-full.png) center 35%/cover}
+.hero-copy{padding:60px 0 70px}
+.eyebrow{color:#e2b875;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:600;margin:0 0 10px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{font-family:Barlow,Impact,sans-serif;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(58px,9vw,140px);margin:0 0 18px;max-width:900px}
+h1 span{color:#e2b875}
+.hero-copy>p:not(.eyebrow){max-width:570px;color:#e3dbcf;font-size:clamp(16px,2vw,22px)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;text-decoration:none;background:#e2b875;color:#21170c;padding:12px 20px;font-weight:700;border:1px solid #e2b875;border-radius:4px}
+.btn.ghost{background:#16141abb;color:#f5efe4;border-color:#857451}
+.section{padding-top:64px;padding-bottom:64px}
+h2{font-size:clamp(38px,5vw,72px);margin-bottom:20px}
+.intro{max-width:850px;color:#c9c1b6}
+.features,.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.features span{border-top:1px solid #82623a;padding:12px 0;color:#e2b875;font-weight:600}
+.resources a,.selector,.character{background:#1b191d;border:1px solid #3c332b;border-radius:8px;overflow:hidden}
+.resources a{display:flex;flex-direction:column;align-items:start;padding:20px;text-decoration:none}
+.resources a:hover{border-color:#e2b875}
+.resources img{width:46px;height:46px;object-fit:contain;margin-bottom:12px}
+.resources small,#character-class{color:#c5b7a3}
+.gallery{background:#171519;border-block:1px solid #372c23}
+.gallery-display{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:26px;align-items:start}
+.character-art{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#100e12}
+.character-copy{display:flex;align-items:center;gap:14px;padding:18px 22px}
+.character-copy img{width:48px;height:48px;object-fit:contain}
+.character-copy h3,.selector h3{margin:0;font-size:20px}
+.selector{padding:18px}
+.selector h3{margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cards button{background:#252126;border:1px solid #483c31;color:#f5efe4;border-radius:5px;padding:0;overflow:hidden;text-align:left}
+.cards button[aria-pressed=true]{border-color:#e2b875;box-shadow:0 0 0 1px #e2b875}
+.cards img{width:100%;aspect-ratio:4/2.5;object-fit:cover;display:block}
+.cards span{display:block;font-size:12px;padding:5px 8px;overflow-wrap:anywhere}
+.pagination{display:flex;align-items:center;justify-content:space-between;margin-top:15px;gap:8px;font-size:13px}
+.pagination button{background:#30271f;color:#e2b875;border:1px solid #715538;border-radius:5px;padding:4px 12px}
+footer{padding:25px 0;background:#0d0c0e;color:#b8ab9d;font-size:13px}
+footer .shell,.social{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer p{margin:0}.social img{width:23px;height:23px;object-fit:contain}
+@media(max-width:800px){.shell{width:calc(100% - 32px)}.gallery-display{grid-template-columns:1fr}.features,.resources{grid-template-columns:repeat(2,1fr)}.section{padding-block:40px}.hero-copy{padding:40px 0}.hero{background-position:60% center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

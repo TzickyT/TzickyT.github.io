@@ -1,0 +1,40 @@
+.blog-pagination{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;
+ margin:24px 0 12px;color:#d9c7ef;font-size:13px;
+}
+.blog-pagination[hidden]{display:none}
+.blog-pagination button{
+ padding:8px 15px;border:1px solid #735197;border-radius:8px;
+ background:#322047;color:#f5eaff;font:600 13px Poppins,Arial,sans-serif;cursor:pointer;
+}
+.blog-pagination button:hover:not(:disabled){background:#53317b}
+.blog-pagination button:disabled{opacity:.45;cursor:default}
+.blog-pagination button:focus-visible{outline:2px solid #c8a4ff;outline-offset:3px}
+/* Art strip: tall, filled panels like the Wix gallery */
+#p-gallery .strip{
+ display:flex;gap:15px;justify-content:center;
+ width:100%;max-width:980px;height:auto;aspect-ratio:980/555;margin-inline:auto;
+}
+#p-gallery .strip .art-i{min-width:0;height:100%;overflow:hidden}
+#p-gallery .strip .art-i img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:700px){
+ #p-gallery .strip{justify-content:flex-start;overflow-x:auto;aspect-ratio:auto;height:360px;gap:8px}
+ #p-gallery .strip .art-i{flex:0 0 125px!important}
+}
+/* IRL mosaic: same proportions as the Wix gallery */
+@media(min-width:701px){
+ #p-gallery .mosaic:not(.auto){grid-template-columns:34% minmax(0,1fr);gap:15px;width:100%;max-width:980px;margin-inline:auto;align-items:start}
+ #p-gallery .mosaic:not(.auto) .l,#p-gallery .mosaic:not(.auto) .r{gap:15px;min-width:0}
+ #p-gallery .mosaic:not(.auto) .row{gap:15px;height:auto;aspect-ratio:633/266;min-height:0}
+ #p-gallery .mosaic:not(.auto) .row .a{flex:263 1 0}
+ #p-gallery .mosaic:not(.auto) .row .b{flex:355 1 0}
+}
+#p-gallery .mosaic .c img{display:block;width:100%;height:100%;object-fit:cover}
+/* Larger profile picture in the page headers */
+@media(min-width:1000px){
+ .hero2 .avwrap{left:calc(50% + 274px);right:auto;top:62px;width:190px}
+ .hero2 .avwrap .avatar{width:190px;height:190px}
+ .hero2 .avwrap .live{font-size:14px}
+ #p-promote .spotlight-banner .spotlight-avatar{left:calc(50% + 274px);top:62px;width:190px}
+ #p-promote .spotlight-verified{width:42px;height:42px;font-size:28px}
+}

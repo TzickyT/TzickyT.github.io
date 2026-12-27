@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101519">
+<title>APB Reloaded | TzickyT</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../game-nav.css"></head>
+<body>
+<div class="game-bar"><div class="game-bar-inner">
+<a class="game-home" href="../../index.html#games"><span>←</span> TzickyT</a>
+<nav aria-label="Game pages"><a href="../imvu/index.html">IMVU</a><a href="../black-desert/index.html">Black Desert</a><a href="index.html" aria-current="page">APB</a></nav>
+</div></div>
+<main>
+<section class="hero" id="home">
+<div class="hero-background"></div>
+<div class="hero-light"></div>
+<div class="hero-inner shell">
+<div class="hero-copy">
+<p class="eyebrow"><span class="signal"></span> APB Reloaded / San Paro</p>
+<h1>Urban multiplayer<br><span>mayhem</span></h1>
+<p class="hero-description">Explore the city of San Paro and the characters I’ve created in APB Reloaded.</p>
+<div class="hero-actions">
+<a class="primary" href="#characters">Explore characters <span aria-hidden="true">→</span></a>
+<a class="outline" href="#about">Discover the game</a>
+</div>
+</div>
+<img class="hero-art" src="media/hero-original.png" alt="APB Reloaded character artwork">
+</div>
+<div class="hero-bottom shell"><span>01 / 03</span><a href="#about">Scroll to explore <span aria-hidden="true">↓</span></a></div>
+</section>
+<section class="game-section section shell" id="about">
+<div class="section-top">
+<p class="eyebrow"><span class="section-line"></span> 01 / The game</p>
+<h2>About APB Reloaded</h2>
+</div>
+<div class="game-layout">
+<div class="game-copy">
+<p>APB Reloaded drops you into the chaotic city of San Paro, where Enforcers and Criminals are locked in a constant battle for control. Choose your side and take part in fast-paced, player-driven missions across a living open world.</p>
+<p>With deep customization options for your character, vehicles, and style, you can build a unique identity and make your mark in a world where reputation means everything.</p>
+<a class="text-link" href="#san-paro">Explore San Paro <span aria-hidden="true">→</span></a>
+</div>
+<figure class="game-image"><img src="media/about-original.png" alt="A scene from APB Reloaded"><figcaption>San Paro <span> / </span> In-game scene</figcaption></figure>
+</div>
+</section>
+<section class="city-section" id="san-paro">
+<div class="section shell">
+<div class="section-top">
+<p class="eyebrow"><span class="section-line"></span> 02 / The city</p>
+<h2>San Paro Lore</h2>
+</div>
+<div class="city-intro">
+<p>San Paro is a city of chaos, opportunity, and consequence. Everyone is chasing power, reputation, and a name that means something. In San Paro, you either rise above the noise or get lost in it.</p>
+<p>The streets are filled with people trying to make their mark. There are no rules that truly hold, and to many, the law is little more than a suggestion.</p>
+</div>
+<div class="feature-grid">
+<figure><img src="media/feature-city.png" alt=""><figcaption><span>01</span><strong>Crime-Ridden City</strong></figcaption></figure>
+<figure><img src="media/feature-action.png" alt=""><figcaption><span>02</span><strong>Open-World Action</strong></figcaption></figure>
+<figure><img src="media/feature-factions.png" alt=""><figcaption><span>03</span><strong>Cops vs Criminals</strong></figcaption></figure>
+</div>
+</div>
+</section>
+<section class="section shell gallery-section" id="characters">
+<div class="section-top gallery-top">
+<div><p class="eyebrow"><span class="section-line"></span> 03 / Character gallery</p><h2>My Characters</h2></div>
+<p>Select a portrait to read the full story.</p>
+</div>
+<div id="character-grid" class="character-grid"></div>
+</section>
+<section class="end-band">
+<div class="shell end-inner">
+<div><p class="eyebrow">Explore further</p><h2>Visit APB Reloaded</h2></div>
+<a class="primary" href="https://www.gamersfirst.com/apb/">Official site <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+</main>
+<footer><div class="shell footer-inner"><span>©2023 by TzickyT.</span><div class="social" data-social></div></div></footer>
+<dialog id="story-dialog" aria-labelledby="story-name">
+<div class="dialog-layout">
+<div class="story-art"><img id="story-image" alt=""></div>
+<div class="story-content">
+<button class="close" type="button" aria-label="Close character story">×</button>
+<p class="eyebrow">APB Reloaded / Character story</p>
+<h2 id="story-name"></h2>
+<div id="story-text"></div>
+<div class="story-nav"><button id="story-prev" type="button">← Previous</button><span id="story-count"></span><button id="story-next" type="button">Next →</button></div>
+</div>
+</div>
+</dialog>
+<script src="characters.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
