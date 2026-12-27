@@ -763,7 +763,6 @@ h1{margin:0;font:700 30px/1 'Barlow Condensed',sans-serif;letter-spacing:.2px}
     <div class="promote-spotlight"><div id="sotd"></div></div>
 
     <div class="sec"><h2>All Streamers</h2></div>
-    <label class="promote-search-box">Search creators<input id="promote-search" type="search" placeholder="Search name or bio"></label>
     <div class="chips promote-category" role="group" aria-label="Filter streamers">
       <button class="chip" data-f="all" aria-pressed="true">All</button>
       <button class="chip" data-f="f" aria-pressed="false">Girls</button>
@@ -992,7 +991,6 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     document.getElementById('prev').hidden=page<2;document.getElementById('next').hidden=page>=n;
   }
   function applyF(){page=1;renderList();}
-  document.getElementById('promote-search').addEventListener('input',function(e){searchText=e.target.value.trim().toLowerCase();applyF();});
 
   function fl(){}
   function dayNum(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels'}).format(new Date()).split('-').map(Number);return Math.floor(Date.UTC(p[0],p[1]-1,p[2])/86400000);}
