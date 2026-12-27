@@ -209,3 +209,6 @@ body:has(#p-promote.on) main{padding-top:0}
  #p-promote .spotlight-secondary{justify-self:start;width:fit-content}
 }
 @media(min-width:1000px){#p-promote .spotlight-socials .spotlight-secondary{display:flex;flex-wrap:nowrap;width:max-content;justify-self:start}#p-promote .spotlight-socials .spotlight-small-link{white-space:nowrap;overflow-wrap:normal;flex:0 0 auto;font-size:12px}}
+
+/* No sideways scrollbar from the full-width header */
+html{overflow-x:clip}
