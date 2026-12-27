@@ -406,7 +406,21 @@ margin:44px auto 0;max-width:940px;background:var(--ink);border:1px solid var(--
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#151025">
 <link rel="stylesheet" href="site-upgrade.css">
-<link rel="stylesheet" href="promote-upgrade.css"><link rel="stylesheet" href="promote-spotlight.css"><link rel="stylesheet" href="creator-profile-v2.css"><link rel="stylesheet" href="blog-gallery-upgrade.css"></head>
+<link rel="stylesheet" href="promote-upgrade.css"><link rel="stylesheet" href="promote-spotlight.css"><link rel="stylesheet" href="creator-profile-v2.css"><link rel="stylesheet" href="blog-gallery-upgrade.css"><style>
+.creator-admin-add{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:16px 0}
+.creator-admin-add label{display:grid;gap:5px;flex:1;min-width:180px}
+.creator-admin-add input{width:100%;padding:10px;border:1px solid #735197;border-radius:8px;background:#21152f;color:#fff}
+.creator-admin-hint,.creator-admin-card small{color:#c6b3dd;font-size:12px}
+.creator-admin-card{padding:10px 14px!important}
+.creator-admin-card summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.creator-admin-card summary::-webkit-details-marker{display:none}
+.creator-admin-card summary::after{content:'Edit';margin-left:auto;color:#d4b0ff;font-size:12px}
+.creator-admin-card details[open] summary::after{content:'Close'}
+.creator-admin-card small{display:block}
+.creator-admin-avatar{width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#402360;border:1px solid #a477ed;font-weight:700}
+.creator-admin-avatar img{width:100%;height:100%;object-fit:cover}
+.creator-admin-fields{padding-top:12px}
+</style></head>
 <body>
 
 <header class="top">
@@ -1257,7 +1271,7 @@ var siteRosterData={"apb":[{"name":"TzickyT","image":"tzickyt.jpg","description"
 var SCH={
 apbCharacters:{n:"APB characters",nw:{name:""},f:[["name","Name"],["image","Image filename"],["description","Story","area"]]},
 bdoCharacters:{n:"Black Desert characters",nw:{name:""},f:[["name","Name"],["className","Class"],["art","Artwork filename"],["icon","Icon filename"]]},
-streamers:{n:'Promoted streamers',nw:{name:'',g:1},f:[['name','Twitch name'],['g','Gender','sel:1:Girl|2:Boy'],['bio','About','area'],['avatar','Profile picture URL or path'],['lgbtq','LGBTQ+ (creator opt-in)','chk'],['kick','Kick link'],['yt','YouTube link'],['tt','TikTok link'],['ig','Instagram link'],['tw','X link'],['discord','Discord link'],['steam','Steam link'],['linktree','Linktree link']]},
+streamers:{n:'Promoted streamers',nw:{name:'',g:1},f:[['name','Twitch name'],['g','Gender','sel:0:Not specified|1:Girl|2:Boy'],['bio','About','area'],['avatar','Profile picture URL or path'],['lgbtq','LGBTQ+ (creator opt-in)','chk'],['kick','Kick link'],['yt','YouTube link'],['tt','TikTok link'],['ig','Instagram link'],['tw','X link'],['discord','Discord link'],['steam','Steam link'],['linktree','Linktree link'],['deviantart','DeviantArt link'],['imvu','IMVU link'],['medal','Medal link'],['fol','Twitch followers'],['ytSubs','YouTube subscribers']]},
 games:{n:'Games',nw:{t:''},f:[['t','Title'],['steam','Steam ID'],['ns','Not on Steam','chk'],['order','Order (1-3 take turns as featured, 4 and up are pinned)'],['genre','Genre'],['genres','Genres (comma separated)'],['img','Picture','img'],['url','Link'],['desc','Description','area'],['web','Website'],['wl','Website button text']]},
 posts:{n:'Blog',nw:{title:''},f:[['title','Title'],['date','Date (for example Mar 29, 2024)'],['img','Picture','img'],['text','Text (a blank line starts a new paragraph)','area']]},
 gallery:{n:'Gallery',nw:{section:'art'},f:[['img','Picture','img'],['section','Section','sel:art:My Work / Art|irl:IRL / Personal'],['alt','Description']]}};
@@ -1289,7 +1303,7 @@ function loadEditorContent(d){
  return Promise.all([
   readCurrentRoster('games/apb/characters.js',siteRosterData.apb),
   readCurrentRoster('games/black-desert/characters.js',siteRosterData.bdo)
- ]).then(function(r){D.apbCharacters=r[0];D.bdoCharacters=r[1];renderApp();});
+ ]).then(function(r){D.apbCharacters=r[0];D.bdoCharacters=r[1];return fetch(A+'/live',{cache:'no-store'}).then(function(x){return x.ok?x.json():{};}).catch(function(){return {};}).then(function(live){(D.streamers||[]).forEach(function(p){creatorAdminMerge(p,live[String(p.name||'').toLowerCase()]);});renderApp();});});
 }
 function downloadRoster(){
  var body='const characters = '+JSON.stringify(D[cur],null,2)+';\n';
@@ -1298,7 +1312,77 @@ function downloadRoster(){
  setTimeout(function(){URL.revokeObjectURL(url);},1000);
  msg('Character file downloaded. Replace '+(cur==='apbCharacters'?'games/apb/characters.js':'games/black-desert/characters.js')+' in your site.');
 }
-function renderApp(){var S=SCH[cur],items=D[cur]=D[cur]||[];
+function creatorAdminMerge(person,info){
+ if(!info)return false;
+ if(!person.bio&&info.bio)person.bio=info.bio;
+ if(!person.avatar&&info.avatar)person.avatar=info.avatar;
+ ['live','game','viewers','last'].forEach(function(k){if(info[k]!=null&&info[k]!=='')person[k]=info[k];});
+ if(info.verified!=null)person.v=!!info.verified;
+ var fields={
+  'youtube.com':'yt','youtu.be':'yt','tiktok.com':'tt','instagram.com':'ig',
+  'x.com':'tw','twitter.com':'tw','kick.com':'kick','discord.com':'discord',
+  'discord.gg':'discord','deviantart.com':'deviantart','imvu.com':'imvu',
+  'steamcommunity.com':'steam','medal.tv':'medal','linktr.ee':'linktree'
+ };
+ (String(info.bio||'').match(/https?:\/\/[^\s<>"']+/gi)||[]).forEach(function(raw){
+  var url=raw.replace(/[),.!?;:]+$/,'');
+  try{
+   var host=new URL(url).hostname.toLowerCase();
+   Object.keys(fields).some(function(domain){
+    if(host===domain||host.endsWith('.'+domain)){
+     var key=fields[domain];if(!person[key])person[key]=url;return true;
+    }return false;
+   });
+  }catch(e){}
+ });
+ return true;
+}
+function creatorAdminCards(){
+ var h='<div class="atabs">'+Object.keys(SCH).map(function(k){return '<button data-t="'+k+'"'+(k===cur?' class="on"':'')+'>'+SCH[k].n+'</button>';}).join('')+'<button data-out="1">Log out</button></div>';
+ h+='<div class="creator-admin-add"><label>Twitch username<input id="creator-new-name" placeholder="e.g. janifest" autocomplete="off"></label><button class="pri" data-create-creator="1">Save creator</button></div>';
+ h+='<p class="am" role="status"></p><p class="creator-admin-hint">Save a name to fetch available Twitch details. Select a card to edit it.</p>';
+ h+=(D.streamers||[]).map(function(p,i){
+  var image=p.avatarLocal||p.avatar;
+  var pic=image?'<img src="'+esc(image)+'" alt="">':'<span>'+esc(String(p.name||'?').charAt(0).toUpperCase())+'</span>';
+  return '<div class="it creator-admin-card" data-i="'+i+'"><details><summary><div class="creator-admin-avatar">'+pic+'</div><div><b>'+esc(p.name||'Unnamed creator')+'</b><small>Click to edit profile</small></div></summary><div class="creator-admin-fields">'+
+   SCH.streamers.f.map(function(f){return fld(p,f);}).join('')+
+   '<p><button class="pri" data-save="1">Save changes</button> <button data-refresh-creator="1">Save &amp; refresh details</button> <button data-a="del">Delete</button></p></div></details></div>';
+ }).join('');
+ h+='<p><button class="pri" data-save="1">Save list changes</button></p>';
+ root.innerHTML=h;
+}
+function renderApp(){
+ if(cur==='streamers')return creatorAdminCards();
+ return renderOtherApp();
+}
+async function saveCreatorList(refreshName){
+ busy=true;msg('Saving creator…');
+ try{
+  await api('PUT','/data',{collection:'streamers',items:D.streamers});
+  if(!refreshName){msg('Changes saved.');return;}
+  msg('Saved. Looking up Twitch details…');
+  await api('POST','/run',{job:'live'});
+  var response=await fetch(A+'/live',{cache:'no-store'});
+  if(!response.ok)throw new Error('Twitch details could not be loaded.');
+  var all=await response.json(),info=all[refreshName.toLowerCase()];
+  if(!info){msg('Name saved. Twitch details were unavailable. Check the username and try again.');return;}
+  var person=D.streamers.find(function(p){return String(p.name).toLowerCase()===refreshName.toLowerCase();});
+  if(person)creatorAdminMerge(person,info);
+  await api('PUT','/data',{collection:'streamers',items:D.streamers});
+  renderApp();msg('Creator saved with available Twitch details. Open the card to edit.');
+ }catch(e){msg('Could not finish saving or refreshing. Check the current list before retrying. '+e.message);}
+ finally{busy=false;}
+}
+function addCreatorByName(){
+ var input=root.querySelector('#creator-new-name');if(!input)return;
+ var name=input.value.trim().replace(/^https?:\/\/(?:www\.)?twitch\.tv\//i,'').replace(/\/.*$/,'').replace(/^@/,'').toLowerCase();
+ if(!/^[a-z0-9_]{1,25}$/.test(name)){msg('Enter a Twitch username or channel URL.');return;}
+ if(D.streamers.some(function(p){return String(p.name).toLowerCase()===name;})){msg('This creator is already in the list. Open their card to edit.');return;}
+ D.streamers.unshift({name:name,g:0});renderApp();saveCreatorList(name);
+}
+
+
+function renderOtherApp(){var S=SCH[cur],items=D[cur]=D[cur]||[];
   var h='<div class="atabs">'+Object.keys(SCH).map(function(k){return '<button data-t="'+k+'"'+(k===cur?' class="on"':'')+'>'+SCH[k].n+'</button>';}).join('')+'<button data-out="1">Log out</button></div><div class="atabs"><button data-run="live">Refresh live status now</button><button data-run="steam">Refresh Steam info now</button><button data-undo="1">Undo last save (this list)</button></div><p class="am"></p>';
   if(!items.length)h+='<p>Nothing saved here yet, so the site shows its built-in content. <button data-seed="1">Import what the site shows now</button></p>';
   h+=items.map(function(it,i){return '<div class="it" data-i="'+i+'"><div class="ih"><b>'+esc(it.name||it.t||it.title||it.alt||'New item')+'</b><span><button data-a="up">↑</button> <button data-a="dn">↓</button> <button data-a="del">Delete</button></span></div>'+S.f.map(function(f){return fld(it,f);}).join('')+'</div>';}).join('');
@@ -1316,7 +1400,10 @@ function renderLogin(){root.innerHTML='<div class="it"><label>Password<input typ
   root.querySelector('#lg').onclick=go;root.querySelector('#pw').onkeydown=function(e){if(e.key==='Enter')go();};}
 function openApp(){return fetch(A+'/data',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Could not load saved content. Please try again.');return r.json();}).then(loadEditorContent).catch(function(e){root.innerHTML='<p class="am"></p>';msg(e.message);});}
 root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||busy)return;var it=b.closest('.it'),i=it?+it.dataset.i:-1,L=D[cur];
-  if(b.dataset.t){cur=b.dataset.t;renderApp();}
+  if(b.dataset.createCreator){addCreatorByName();}
+  else if(b.dataset.refreshCreator){if(i>=0)saveCreatorList(L[i].name);}
+  else if(b.dataset.save&&cur==='streamers'){saveCreatorList(null);}
+  else if(b.dataset.t){cur=b.dataset.t;renderApp();}
   else if(b.dataset.out){tok='';try{sessionStorage.removeItem('tzt');}catch(x){}renderLogin();}
   else if(b.dataset.seed){busy=true;seed().catch(function(x){msg('Import failed: '+x.message);}).then(function(){busy=false;});}
   else if(b.dataset.add){L.push(JSON.parse(JSON.stringify(SCH[cur].nw)));renderApp();}
@@ -1327,6 +1414,7 @@ root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
   else if(b.dataset.undo){api('POST','/restore',{collection:cur}).then(function(){return openApp();}).then(function(){msg('Went back to the earlier version. Press Undo again to redo it.');}).catch(function(e2){msg(e2.message);});}
   else if(b.dataset.save&&isRoster(cur)){downloadRoster();}
   else if(b.dataset.save){msg('Saving…');api('PUT','/data',{collection:cur,items:L}).then(function(){msg('Saved. The site updates within about a minute.');}).catch(function(x){msg(x.message);if(!tok)renderLogin();});}});
+root.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='creator-new-name'&&!busy){e.preventDefault();addCreatorByName();}});
 root.addEventListener('input',function(e){var k=e.target.dataset.k,it=e.target.closest('.it');if(!k||!it)return;var v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(k==='g')v=+v;D[cur][+it.dataset.i][k]=v;});
 root.addEventListener('change',function(e){var k=e.target.dataset.up,it=e.target.closest('.it');if(!k||!e.target.files[0])return;msg('Uploading picture…');
   fileData(e.target.files[0]).then(up).then(function(u){D[cur][+it.dataset.i][k]=u;renderApp();msg('Picture added. Press Save changes.');}).catch(function(x){msg(x.message||'Upload failed');});});
