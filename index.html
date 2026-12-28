@@ -158,7 +158,7 @@ a.tag.steam:hover{background:#2a0a68}
 .sp .hero.fit .art img{height:auto;object-fit:contain}
 .sp .hero .body p{margin:0}
 .intro{text-align:center;margin:-6px auto 32px;max-width:520px;font-size:14px;line-height:1.7;color:var(--muted)}
-.sec{display:flex;align-items:center;gap:16px;margin:34px 0 18px}
+.sec{scroll-margin-top:90px;display:flex;align-items:center;gap:16px;margin:34px 0 18px}
 .sec h2{margin:0;font-size:17px;font-weight:600;white-space:nowrap}
 .sec::after{content:"";flex:1;height:1px;background:var(--line);opacity:.6}
 .grid.g3{grid-template-columns:repeat(3,1fr)}
@@ -281,7 +281,7 @@ footer small{color:var(--nav);font-size:13px}
 }
 @media (max-width:560px){.grid,.two,.story,.three{grid-template-columns:1fr}.stats{flex-wrap:wrap;row-gap:8px}.title h2{font-size:20px}.strip{overflow-x:auto;justify-content:flex-start}.art-i{flex:0 0 120px!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.gc,.shot{transition:none}}
-.gi.g .ph,.gi.g img{position:absolute;inset:0}#g-all{margin-top:20px}#g-all[hidden]{display:none}
+.gi.g .ph,.gi.g img{position:absolute;inset:0}.gpages{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}.gpages[hidden]{display:none}.gpages button{font-family:inherit;cursor:pointer;min-width:38px}.gpages button[aria-current]{outline:2px solid #fff;outline-offset:1px}.gpages button:disabled{opacity:.4;cursor:default}
 .cv{--bg:#080516;--card:#120e29;--ink:#eeeaff;--soft:#aaa6c4;--line:#2b2650;--accent:#a28bff;--accent2:#ff6fb1;--tw:#b08cff;--kick:#5dd62c;
 --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
 box-sizing:border-box;color-scheme:dark}
@@ -510,7 +510,7 @@ margin:44px auto 0;max-width:940px;background:var(--ink);border:1px solid var(--
     <div class="sec first"><h2>What I Stream</h2></div><div id="g-feat"></div>
     <div class="sec"><h2>More Games I Play</h2></div><div class="two" id="g-top"></div>
     <div class="sec"><h2>Also Playing</h2></div><div class="three" id="g-also"></div>
-    <p class="note"><a class="gbtn" href="#" id="g-all-btn">Show all games</a></p><div class="three" id="g-all" hidden></div>
+    <nav class="gpages" id="g-pages" aria-label="Game pages"></nav>
   </div></section>
 
   <!-- SETUP -->
@@ -1070,16 +1070,26 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
   function gTags(g,max){return '<div class="tags">'+(g.genres||g.genre||'').split(',').map(function(x){return x.trim();}).filter(Boolean).slice(0,max).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join('')+'</div>';}
   function gFull(g,cls,pill){return '<article class="'+cls+'">'+gi(g)+'<div class="gb">'+(pill?'<span class="main-pill">'+pill+'</span>':'')+'<h3>'+esc(g.t)+'</h3><p>'+esc(g.desc||(g.st&&g.st.description)||'')+'</p>'+gStats(g)+gTags(g,3)+gBtns(g)+'</div></article>';}
   function gSmall(g){return '<article class="gc small">'+gi(g)+'<div class="gb"><h4>'+esc(g.t)+'</h4>'+gTags(g,1)+gBtns(g)+'</div></article>';}
+  var gPage=1;
+  function gPaged(list){
+    var box=document.getElementById('g-also'),nav=document.getElementById('g-pages'),total=Math.max(1,Math.ceil(list.length/6));
+    gPage=Math.min(Math.max(gPage,1),total);
+    box.innerHTML=list.slice((gPage-1)*6,gPage*6).map(gSmall).join('');
+    function btn(p,label,off,cur){return '<button type="button" class="gbtn" data-p="'+p+'"'+(off?' disabled':'')+(cur?' aria-current="page"':'')+'>'+label+'</button>';}
+    var h=btn(gPage-1,'Prev',gPage===1);
+    for(var i=1;i<=total;i++)h+=btn(i,i,false,i===gPage);
+    nav.innerHTML=h+btn(gPage+1,'Next',gPage===total);
+    nav.hidden=total<2;
+    nav.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;gPage=Number(b.getAttribute('data-p'));gPaged(list);box.previousElementSibling.scrollIntoView({behavior:'smooth'});};
+  }
   function renderGames(){
     var n=function(g){return Number(g.order)},isTop=function(g){return n(g)>=1&&n(g)<=3},isPin=function(g){return n(g)>=4};
     var top=GAMES.filter(isTop).sort(function(a,b){return n(a)-n(b)}),pin=GAMES.filter(isPin).sort(function(a,b){return n(a)-n(b)}),rest=GAMES.filter(function(g){return !isTop(g)&&!isPin(g)});
     var k=top.length?dayNum()%top.length:0,rot=top.map(function(_,i){return top[(k+i)%top.length]});
-    var today=pin.concat(gShuf(rest,dayNum())).slice(0,6),all=top.concat(pin,rest.slice().sort(function(a,b){return a.t.localeCompare(b.t)}));
+    var also=pin.concat(gShuf(rest,dayNum()));
     document.getElementById('g-feat').innerHTML=rot[0]?gFull(rot[0],'feature','Featured today'):'';
     document.getElementById('g-top').innerHTML=rot.slice(1).map(function(g){return gFull(g,'gc');}).join('');
-    document.getElementById('g-also').innerHTML=today.map(gSmall).join('');
-    document.getElementById('g-all').innerHTML=all.map(gSmall).join('');
-    document.getElementById('g-all-btn').onclick=function(e){e.preventDefault();var x=document.getElementById('g-all');x.hidden=!x.hidden;this.textContent=x.hidden?'Show all games':'Hide all games';};
+    gPaged(also);
   }
   renderGames();
   /* Live data from the sync Worker (falls back to the CSV snapshot if not set up or offline) */
