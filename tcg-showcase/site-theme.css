@@ -1,0 +1,44 @@
+body.tcg.onepiece,body.tcg.magic,body.tcg.pokemon{
+  --deep:#0d0a1c;--panel:#1b1430;--line:#49356b;--accent:#b58aff;
+  --accent2:#d5b9ff;--ink:#fff;--muted:#d0c0ed;
+  background:radial-gradient(ellipse at 50% 0%,#21123b 0%,#0d0a1c 60%);
+  font-family:Poppins,"Segoe UI",Arial,sans-serif;
+}
+.tcg .sitebar{background:#171126;border-color:#51406f}
+.tcg .brand{display:flex;align-items:center;gap:12px}
+.archive-nav-logo{width:78px;height:34px;object-fit:contain}
+.tcg .site-links a{color:#d9ccff}
+.tcg .site-links a[aria-current=page]{color:#fff;background:#382258;border-color:#a47aff}
+.tcg .action,.tcg .btn{background:#7339e4;color:#fff;border-color:#995aff}
+.tcg .action.secondary{background:#211535;color:#e3d6ff}
+.tcg .c,.tcg .info section,.tcg .hub-card,.tcg .deck{background-color:#1b1430;border-color:#49356b}
+.tcg .site-footer{background:#171126;border-color:#49356b}
+.tcg .overview-link{color:#c39bff}
+.tcg .archive-hub-hero{
+  min-height:240px;padding:35px clamp(22px,6vw,80px);display:flex;align-items:center;
+  background:radial-gradient(ellipse at 76% 40%,#6838a0,#291a47 38%,#171126 85%);
+  border-bottom:1px solid #49356b;
+}
+.archive-hub-hero h1{font-family:Oswald,"Arial Narrow",sans-serif;font-size:clamp(38px,6vw,68px);line-height:1.05;margin:10px 0}
+.archive-hub-hero p{margin:8px 0;color:#d9ccff}
+.tcg .hub-one{background-image:linear-gradient(0deg,#130d25ed,transparent 90%),url("tcg-art/luffy-hero.webp")}
+.tcg .hub-magic{background-image:linear-gradient(0deg,#130d25ed,transparent 90%),url("tcg-art/sylvan-library.jpg")}
+.tcg .hub-poke{background-image:linear-gradient(0deg,#130d25ed,transparent 90%),url("tcg-art/charizard.png")}
+.tcg .hub-card{background-size:cover;background-position:center}
+.tcg .hub-choice{
+  position:relative;display:flex;flex-direction:column;justify-content:end;overflow:hidden;
+  min-height:300px;padding:22px;border:1px solid #49356b;background:radial-gradient(ellipse at 70% 20%,#51327b,#1b1430 85%);
+}
+.tcg .hub-choice::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(0deg,#130d25 0%,#130d25bb 33%,transparent 80%);
+}
+.hub-choice .hub-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center;opacity:.72}
+.hub-choice[href="mtg.html"] .hub-art{object-fit:cover}
+.hub-choice .hub-logo{position:absolute;z-index:1;left:20px;top:15px;width:48%;height:72px;object-fit:contain;filter:drop-shadow(0 3px 6px #10071e)}
+.tcg .hub-choice span,.tcg .hub-choice strong,.tcg .hub-choice small{position:relative;z-index:1}
+.tcg .hub-choice strong{font:600 clamp(25px,3vw,38px)/1.1 Poppins,"Segoe UI",sans-serif;text-transform:none}
+@media(max-width:800px){.tcg .hub-choice{min-height:180px}}
+.tcg .archive-brand{display:flex;align-items:center;gap:12px}
+.tcg .archive-brand .brand{display:inline-flex}
+.tcg .archive-label{color:#e1d3ff;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:default}

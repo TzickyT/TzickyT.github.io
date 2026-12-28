@@ -1,0 +1,20 @@
+.character-layers{position:absolute;inset:0;pointer-events:none}
+.character-layer{position:absolute;opacity:0;transition:opacity 1.2s ease,transform 1.2s ease;transform:translateY(8px) scale(.99);object-fit:contain;filter:drop-shadow(0 10px 24px #020d20a6)}
+.character-layer.active{opacity:1;transform:translateY(0) scale(1)}
+.onepiece .character-layer{right:7%;bottom:0;height:100%;width:48%;object-position:center bottom;mask-image:linear-gradient(#000 84%,transparent 100%)}
+.pokemon .character-layer{right:5%;top:5%;height:88%;width:47%}
+.character-caption{position:absolute;z-index:3;top:20px;right:clamp(16px,4vw,65px);padding:7px 12px;border:1px solid #ffffff3b;background:#081222bb;border-radius:5px;color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(8px)}
+.character-controls{position:absolute;z-index:3;bottom:18px;right:clamp(16px,4vw,65px);display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:7px}
+.character-options{display:flex;gap:5px;flex-wrap:wrap}
+.character-controls button{border:1px solid #ffffff42;border-radius:5px;background:#081222d9;color:#edf4ff;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.character-controls button[aria-pressed=true]{border-color:var(--character-glow,var(--accent));box-shadow:inset 0 -2px var(--character-glow,var(--accent));color:#fff}
+.character-controls .character-pause{font-size:11px;color:#d0d6df}
+.pokemon .character-showcase .hero-scene::before{background-image:radial-gradient(ellipse at 71% 42%,color-mix(in srgb,var(--character-glow,#ffda54) 35%,transparent),transparent 43%),url("tcg-art/aurora-scene.svg")}
+@media(max-width:800px){
+ .character-showcase{min-height:440px;padding-top:75px;padding-bottom:80px}
+ .onepiece .character-layer,.pokemon .character-layer{top:0;right:0;bottom:auto;height:60%;width:78%;object-position:center top}
+ .character-caption{top:12px;left:12px;right:auto}
+ .character-controls{right:12px;left:12px;bottom:12px;justify-content:flex-start}
+ .character-controls button{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.character-layer{transition:none}}

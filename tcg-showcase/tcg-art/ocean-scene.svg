@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#122d50"/><stop offset=".38" stop-color="#317e98"/><stop offset=".65" stop-color="#eeb578"/><stop offset="1" stop-color="#ffd495"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff5c3"/><stop offset=".2" stop-color="#ffd58d"/><stop offset=".55" stop-color="#fba46c" stop-opacity=".48"/><stop offset="1" stop-color="#f5a46d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#327b8b"/><stop offset=".24" stop-color="#17526c"/><stop offset="1" stop-color="#061528"/></linearGradient>
+ <linearGradient id="shine"><stop stop-color="#ffcf83" stop-opacity="0"/><stop offset=".5" stop-color="#ffe4a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf83" stop-opacity="0"/></linearGradient>
+ <pattern id="rip" width="160" height="28" patternUnits="userSpaceOnUse"><path d="M0 10 Q35 5 72 10 T160 10 M35 23 Q70 19 110 23" fill="none" stroke="#90d5d9" stroke-opacity=".18"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1600v430H0z"/>
+<circle cx="1120" cy="275" r="290" fill="url(#sun)"/>
+<circle cx="1120" cy="275" r="61" fill="#ffe2a0" opacity=".8"/>
+<g fill="none" stroke="#ffd99e" stroke-opacity=".25"><path d="M180 190 Q470 145 790 186 T1450 158"/><path d="M450 205 Q760 172 940 203 T1600 186"/><path d="M55 252 Q360 223 680 246"/></g>
+<path d="M0 399 170 376 290 389 420 366 570 397 720 384 860 399 1040 378 1140 389 1300 365 1410 382 1520 354 1600 374V430H0Z" fill="#25495c" opacity=".8"/>
+<path d="M0 405 Q260 392 510 405 T1050 404 T1600 398 V700H0Z" fill="url(#sea)"/>
+<path d="M0 410h1600v290H0z" fill="url(#rip)"/>
+<path d="M1080 405 1160 405 1330 700 870 700Z" fill="url(#shine)" opacity=".55"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M-50 525 Q110 486 270 525 T600 525 T940 525 T1280 525 T1640 525" stroke="#62adba" stroke-opacity=".35" stroke-width="3"/>
+ <path d="M-50 568 Q130 524 310 568 T670 568 T1030 568 T1390 568 T1750 568" stroke="#60a8b7" stroke-opacity=".3" stroke-width="5"/>
+ <path d="M-50 632 Q120 580 300 632 T660 632 T1020 632 T1380 632 T1740 632" stroke="#5294a7" stroke-opacity=".3" stroke-width="8"/>
+</g>
+<g transform="translate(1470 104)" stroke="#ffe0a2" fill="none" opacity=".32"><circle r="49"/><circle r="37"/><path d="M0-62V62M-62 0H62M-32-32 32 32M-32 32 32-32"/><path d="M0-42 9 0 0 42-9 0Z"/></g>
+</svg>

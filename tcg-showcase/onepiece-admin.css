@@ -1,0 +1,19 @@
+.editor{max-width:1250px;margin:auto;padding:clamp(18px,4vw,60px)}
+.editor-header{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:20px}
+.editor-header h1{font-size:clamp(32px,5vw,62px);line-height:1.05;margin:6px 0}
+.editor-header p{margin:0}
+.editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.editor-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.3fr);gap:20px;align-items:start}
+.editor-list,.editor-detail{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.editor-list label,.editor-detail label{display:block;font-weight:700;margin-bottom:8px}
+.editor-list input,.editor-detail select{width:100%}
+.editor-list #names{max-height:60vh;overflow:auto;display:grid;gap:5px}
+.editor-list #names button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer}
+.editor-list #names button[aria-current=true]{border-color:var(--accent);color:var(--accent)}
+.editor-list #names small{color:var(--muted)}
+.editor-detail{position:sticky;top:15px}
+.editor-detail h2{margin-bottom:20px}
+.editor-preview{display:grid;place-items:center;min-height:180px;margin-top:18px;background:var(--deep);border-radius:8px}
+.editor-preview img{max-width:100%;max-height:480px;object-fit:contain}
+#status{color:var(--accent2);min-height:1.6em}
+@media(max-width:700px){.editor-layout{grid-template-columns:1fr}.editor-detail{position:static}.editor-list #names{max-height:35vh}}

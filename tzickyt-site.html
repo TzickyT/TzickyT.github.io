@@ -426,7 +426,7 @@ margin:44px auto 0;max-width:940px;background:var(--ink);border:1px solid var(--
 #p-promote .promote-search-box input:focus,.creator-admin-search input:focus{outline:2px solid #ab80fa;outline-offset:2px}
 .creator-admin-pages,.creator-admin-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
 .creator-admin-pages button:disabled{opacity:.45}
-</style></head>
+</style><link rel="stylesheet" href="card-archive-site.css"></head>
 <body>
 
 <header class="top">
@@ -510,7 +510,7 @@ margin:44px auto 0;max-width:940px;background:var(--ink);border:1px solid var(--
     <div class="sec first"><h2>What I Stream</h2></div><div id="g-feat"></div>
     <div class="sec"><h2>More Games I Play</h2></div><div class="two" id="g-top"></div>
     <div class="sec"><h2>Also Playing</h2></div><div class="three" id="g-also"></div>
-    <nav class="gpages" id="g-pages" aria-label="Game pages"></nav>
+    <nav class="gpages" id="g-pages" aria-label="Game pages"></nav><div class="sec"><h2>Card Archive</h2></div><section class="site-archive" aria-label="Card Archive"><div class="site-archive-links"><a href="tcg-showcase/onepiece.html"><img class="archive-art" src="tcg-showcase/tcg-art/luffy-hero.webp" alt=""><img class="tcg-logo" src="tcg-showcase/tcg-art/onepiece-logo.png" alt=""><strong>One Piece →</strong></a><a href="tcg-showcase/mtg.html"><img class="archive-art" src="tcg-showcase/tcg-art/sylvan-library.jpg" alt=""><img class="tcg-logo" src="tcg-showcase/tcg-art/magic-logo.png" alt=""><strong>Magic →</strong></a><a href="tcg-showcase/pokemon.html"><img class="archive-art" src="tcg-showcase/tcg-art/charizard.png" alt=""><img class="tcg-logo" src="tcg-showcase/tcg-art/pokemon-logo.png" alt=""><strong>Pokémon →</strong></a></div></section>
   </div></section>
 
   <!-- SETUP -->
@@ -1080,18 +1080,25 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     for(var i=1;i<=total;i++)h+=btn(i,i,false,i===gPage);
     nav.innerHTML=h+btn(gPage+1,'Next',gPage===total);
     nav.hidden=total<2;
-    nav.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;gPage=Number(b.getAttribute('data-p'));gPaged(list);box.previousElementSibling.scrollIntoView({behavior:'smooth'});};
+    nav.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;gPage=Number(b.getAttribute('data-p'));gPaged(list);box.scrollIntoView({behavior:'smooth'});};
   }
   function renderGames(){
-    var n=function(g){return Number(g.order)},isTop=function(g){return n(g)>=1&&n(g)<=3},isPin=function(g){return n(g)>=4};
-    var top=GAMES.filter(isTop).sort(function(a,b){return n(a)-n(b)}),pin=GAMES.filter(isPin).sort(function(a,b){return n(a)-n(b)}),rest=GAMES.filter(function(g){return !isTop(g)&&!isPin(g)});
-    var k=top.length?dayNum()%top.length:0,rot=top.map(function(_,i){return top[(k+i)%top.length]});
-    var also=pin.concat(gShuf(rest,dayNum()));
-    document.getElementById('g-feat').innerHTML=rot[0]?gFull(rot[0],'feature','Featured today'):'';
-    document.getElementById('g-top').innerHTML=rot.slice(1).map(function(g){return gFull(g,'gc');}).join('');
+    function title(g){return String(g.t||'').toLowerCase();}
+    function fixed(g){return title(g)==='imvu'||title(g).indexOf('apb reloaded')===0;}
+    function priority(g){var t=title(g);return t.indexOf('crimson desert')===0?0:t.indexOf('guild wars')===0?1:2;}
+    var more=GAMES.filter(fixed).sort(function(a,b){return (title(a)==='imvu'?0:1)-(title(b)==='imvu'?0:1);});
+    var rest=GAMES.filter(function(g){return !fixed(g);});
+    var candidates=rest.filter(function(g){var n=Number(g.order);return priority(g)===2&&n>=1&&n<=3;}).sort(function(a,b){return Number(a.order)-Number(b.order);});
+    var featured=candidates.length?candidates[dayNum()%candidates.length]:null;
+    var also=rest.filter(function(g){return g!==featured;});
+    var pinned=also.filter(function(g){return Number(g.order)>=4;}).sort(function(a,b){return Number(a.order)-Number(b.order);});
+    var unpinned=also.filter(function(g){return Number(g.order)<4||!Number(g.order);});
+    also=pinned.concat(gShuf(unpinned,dayNum())).sort(function(a,b){return priority(a)-priority(b);});
+    document.getElementById('g-feat').innerHTML=featured?gFull(featured,'feature','Featured today'):'';
+    document.getElementById('g-top').innerHTML=more.map(function(g){return gFull(g,'gc');}).join('');
     gPaged(also);
   }
-  renderGames();
+    renderGames();
   /* Live data from the sync Worker (falls back to the CSV snapshot if not set up or offline) */
   var SYNC=window.TZ_API='REPLACE_WITH_SYNC_WORKER_URL';
   window.TZ={streamers:function(){return STREAMERS;},games:function(){return GAMES;}};

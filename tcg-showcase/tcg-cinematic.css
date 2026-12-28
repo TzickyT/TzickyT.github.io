@@ -1,0 +1,136 @@
+:root{color-scheme:dark;--ink:#f6f7ff;--muted:#aab8cf;--panel:#101c30;--line:#30435c;--accent:#65d9ff;--accent2:#f6c75c;--deep:#070d19;--art:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body.tcg{margin:0;background:var(--deep);color:var(--ink);font:400 16px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+body.onepiece{--deep:#07111d;--panel:#101e2d;--line:#29465a;--accent:#62dcf3;--accent2:#ffc56b}
+body.magic{--deep:#0b0c19;--panel:#17162a;--line:#433956;--accent:#b4a1ff;--accent2:#e8c67d}
+body.pokemon{--deep:#080f23;--panel:#122140;--line:#304975;--accent:#71dfff;--accent2:#ffdb65}
+button,input,textarea,select{font:inherit}
+button,a{touch-action:manipulation}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.sitebar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px clamp(18px,5vw,84px);background:#080e1aee;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.brand:hover,.site-links a:hover{text-decoration:none}
+.brand-mark{width:37px;height:40px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 23%,91% 78%,50% 100%,9% 78%,0 23%);background:linear-gradient(145deg,var(--accent),var(--accent2));color:#0a1322;font-size:16px;letter-spacing:0}
+.site-links{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.site-links a{color:var(--muted);padding:7px 12px;border-radius:6px;font-size:13px;font-weight:650;white-space:nowrap}
+.site-links a[aria-current=page]{color:#fff;background:var(--panel);box-shadow:inset 0 -2px var(--accent)}
+.site-links a:hover{color:#fff;background:var(--panel)}
+.showcase-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(350px,48vh,540px);display:flex;align-items:center;padding:clamp(28px,4vw,64px) clamp(22px,7vw,112px);border-bottom:1px solid var(--line)}
+.hero-scene,.hero-scene::before,.hero-scene::after{position:absolute;inset:0;pointer-events:none}
+.hero-scene{z-index:-1;overflow:hidden}
+.hero-scene::after{content:"";background:linear-gradient(90deg,var(--deep) 0%,color-mix(in srgb,var(--deep) 91%,transparent) 25%,color-mix(in srgb,var(--deep) 48%,transparent) 48%,transparent 73%),linear-gradient(0deg,var(--deep),transparent 25%)}
+.hero-content{position:relative;z-index:2;width:min(590px,54%);text-shadow:0 2px 18px #0007}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
+.eyebrow::before{content:"";width:31px;height:2px;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+.showcase-hero h1{font-family:Impact,"Arial Narrow",Haettenschweiler,sans-serif;font-weight:800;font-stretch:condensed;font-size:clamp(40px,5.75vw,95px);line-height:.91;letter-spacing:-.025em;text-transform:uppercase;margin:20px 0}
+.showcase-hero h1 span{display:block;color:var(--accent2)}
+.showcase-hero p{max-width:470px;color:#e0e8f3;font-size:clamp(15px,1.5vw,21px);line-height:1.55;margin:18px 0 25px}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tcg .action,.tcg .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:11px 20px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:#081221;text-decoration:none;font-size:14px;font-weight:800;cursor:pointer}
+.tcg .action.secondary{color:#fff;background:#101b2a99;border-color:var(--line)}
+.tcg .action:hover,.tcg .btn:hover{filter:brightness(1.12);text-decoration:none}
+.scene-label{position:absolute;right:clamp(16px,4vw,65px);bottom:20px;color:#e2ebf5;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;z-index:2}
+.onepiece .hero-scene{background:linear-gradient(180deg,#133852 0%,#1d6c82 48%,#0a3349 70%,#07111d 100%)}
+.onepiece .hero-scene::before{content:"";background:url("tcg-art/ocean-scene.svg") center right/cover no-repeat}
+.onepiece .hero-character{position:absolute;right:8%;bottom:-27%;height:118%;width:43%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 24px #020d20aa);mask-image:linear-gradient(#000 77%,transparent 99%)}
+.pokemon .hero-scene{background:linear-gradient(150deg,#111336,#264d91 48%,#0c294d 72%,#080f23)}
+.pokemon .hero-scene::before{content:"";background:url("tcg-art/aurora-scene.svg") center right/cover no-repeat}
+.pokemon .hero-character{position:absolute;right:5%;top:3%;height:90%;width:47%;object-fit:contain;filter:drop-shadow(0 14px 22px #040b26a6);transition:opacity .2s,transform .3s}
+.pokemon .hero-character.changing{opacity:0;transform:scale(.97)}
+.magic .hero-scene{background:radial-gradient(ellipse at 70% 40%,#57558a,#1f2835 45%,#0b0c19 85%)}
+.magic .scene-art{position:absolute;inset:0 0 0 34%;background:var(--art) center center/cover no-repeat;transition:opacity .25s}
+.magic .hero-scene::before{content:"";z-index:1;background:linear-gradient(90deg,#0b0c19,transparent 58%),linear-gradient(0deg,#0b0c19aa,transparent 35%)}
+.scene-switch{position:absolute;right:clamp(16px,4vw,65px);bottom:22px;display:flex;gap:7px;z-index:3;flex-wrap:wrap;justify-content:flex-end}
+.scene-switch button{border:1px solid var(--line);border-radius:5px;background:#0b1425cc;color:#dfeafa;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.scene-switch button[aria-pressed=true]{border-color:var(--accent2);color:var(--accent2)}
+.tcg main{width:100%;max-width:none;margin:0;padding:0}
+.tcg .showcase-content{max-width:1440px;margin:auto;padding:clamp(28px,5vw,76px) clamp(18px,5vw,84px)}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 18px}
+.section-heading h2,.tcg h2{font-size:clamp(25px,3.2vw,45px);line-height:1.12;letter-spacing:-.04em;margin:0;color:#fff}
+.section-kicker{display:block;color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:800;margin-bottom:6px}
+.tcg p{color:var(--muted);line-height:1.6}
+.tcg .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 48px}
+.tcg .info section{position:relative;overflow:hidden;padding:22px;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--deep) 85%,var(--panel)));border:1px solid var(--line);border-radius:10px}
+.tcg .info section::before{content:"";display:block;width:28px;height:3px;background:var(--accent2);margin-bottom:13px}
+.tcg .info h3{margin:0 0 6px;font-size:19px;color:#fff}
+.tcg .info p{margin:0;font-size:14px}
+.collection-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0 22px}
+.tcg input,.tcg textarea,.tcg select{padding:10px 13px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+.collection-tools input{flex:1;min-width:170px}
+.tcg .bar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-start;margin:12px 0}
+.tcg .bar button,.tcg #pages button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 13px;border-radius:6px;cursor:pointer}
+.tcg .bar button[aria-pressed=true],.tcg #pages button[aria-current]{background:var(--accent);border-color:var(--accent);color:#07111d;font-weight:800}
+.tcg .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
+.tcg .c{padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:left;overflow:hidden;transition:transform .18s,border-color .18s}
+.tcg .c:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tcg .c img{width:100%;aspect-ratio:5/7;object-fit:contain;display:block;margin-bottom:8px;border-radius:5px}
+.pokemon .c img{aspect-ratio:1/1;background:radial-gradient(circle,#354e86,#14233f 65%)}
+.tcg .c.no img{filter:saturate(.6);opacity:.7}
+.tcg .c b{display:block;color:#fff;font-size:14px}
+.tcg .c small{color:var(--muted);font-size:12px}
+.tcg #count{color:var(--accent);font-size:13px;font-weight:650}
+.tcg #pages{justify-content:center;margin:24px 0}
+.tcg #app>.showcase-content{max-width:1440px}
+.tcg #app>.bar,.tcg #app>.row,.tcg #app>.info,.tcg #app>.cols,.tcg #app>p,.tcg #app>h1,.tcg #app>h3,.tcg #app>img,.tcg #app>form,.tcg #app>div:not(.row){margin-left:clamp(18px,5vw,84px);margin-right:clamp(18px,5vw,84px)}
+.tcg #app>.info{margin-top:32px;margin-bottom:40px}
+.tcg #app>#decks h2{margin-right:auto}
+.tcg .row{display:flex;overflow-x:auto;gap:18px;scroll-snap-type:x mandatory;padding-bottom:12px}
+.tcg .deck{flex:0 0 clamp(230px,30vw,420px);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:var(--ink);text-decoration:none}
+.tcg .deck img{display:block;width:100%;aspect-ratio:626/350;object-fit:cover}
+.tcg .deck div{padding:14px}
+.tcg .deck:hover{border-color:var(--accent)}
+.tcg .cols{column-gap:24px}
+.tcg .cols section{break-inside:avoid}
+.site-footer{padding:24px clamp(18px,5vw,84px);border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.tcg button:disabled{opacity:.42;cursor:default}
+@media(max-width:800px){
+ .sitebar{padding:10px 16px;gap:8px;align-items:flex-start;flex-direction:column}
+ .site-links{width:100%;overflow-x:auto;flex-wrap:nowrap}
+ .site-links a{padding:6px 9px}
+ .showcase-hero{min-height:370px;padding:30px 22px;align-items:flex-end}
+ .hero-content{width:100%;max-width:540px}
+ .hero-scene::after{background:linear-gradient(0deg,var(--deep) 0%,color-mix(in srgb,var(--deep) 83%,transparent) 26%,transparent 65%)}
+ .onepiece .hero-character{right:1%;height:78%;width:65%;bottom:13%}
+ .pokemon .hero-character{right:0;top:0;height:65%;width:75%}
+ .magic .scene-art{inset:0;background-position:center top}
+ .magic .hero-scene::before{background:linear-gradient(0deg,var(--deep),transparent 75%)}
+ .showcase-hero h1{font-size:clamp(34px,7vw,55px);margin:12px 0}
+ .showcase-hero p{font-size:15px;margin:10px 0 16px}
+ .scene-label{display:none}
+ .scene-switch{top:12px;bottom:auto;right:12px}
+ .tcg .info{grid-template-columns:1fr;gap:9px;margin-bottom:28px}
+ .tcg .info section{padding:15px}
+ .tcg .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .section-heading{align-items:start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.collection-tools{display:block}
+.collection-tools input{width:min(100%,520px)}
+.archive-intro{padding:clamp(35px,7vw,100px) clamp(20px,7vw,110px);background:linear-gradient(115deg,#16152d,#372954 55%,#111b30);border-bottom:1px solid var(--line)}
+.archive-intro h1{font:800 clamp(48px,8vw,108px)/1 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:15px 0}
+.archive-intro p{margin:0;font-size:18px}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hub-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:end;min-height:320px;padding:24px;border:1px solid var(--line);border-radius:12px;background-position:center;background-size:cover;color:white}
+.hub-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080d1ef2,transparent 90%)}
+.hub-card:hover{border-color:var(--accent);text-decoration:none}
+.hub-card span,.hub-card small{font-size:12px;font-weight:700;color:#e3ddff}
+.hub-card strong{font:800 clamp(30px,4vw,60px)/1.1 Impact,"Arial Narrow",sans-serif;text-transform:uppercase;margin:6px 0}
+.hub-one{background-image:url("tcg-art/ocean-scene.svg")}
+.hub-magic{background-image:url("tcg-art/henge.jpg")}
+.hub-poke{background-image:url("tcg-art/aurora-scene.svg")}
+@media(max-width:800px){.hub-grid{grid-template-columns:1fr}.hub-card{min-height:190px}}
+.collection-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.collection-tools .bar{margin:0}
+.collection-tools select{max-width:100%}
+.archive-group{margin:30px 0}
+.archive-group h3{display:flex;align-items:center;gap:14px;font-size:23px;margin:0 0 15px;color:var(--ink)}
+.archive-group h3::after{content:"";height:1px;flex:1;background:var(--line)}
+.pokemon .archive-group .c img{aspect-ratio:5/7;background:transparent;object-fit:contain}
+.archive-group .c a{display:block}
+.archive-group .c small{display:block;overflow-wrap:anywhere}
+#pages span{padding:0 8px;color:var(--muted);font-size:13px}
+.overview-link{display:inline-block;margin:4px 0 12px;color:var(--accent);font-size:13px;font-weight:700}
+.overview-link:hover{text-decoration:underline}

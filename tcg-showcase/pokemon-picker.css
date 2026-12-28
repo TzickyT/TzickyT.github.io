@@ -1,0 +1,18 @@
+.pokemon-card-choice{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.pokemon-card-choice img{width:100%;display:block}
+.pokemon-card-choice b,.pokemon-card-choice small,.choose-label{display:block}
+.choose-label{margin-top:7px;color:var(--accent);font-size:12px;font-weight:700}
+.pokemon-card-choice:hover .choose-label{text-decoration:underline}
+.pokemon-export,.pokemon-picker button{border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);padding:8px 13px;cursor:pointer}
+.pokemon-export{margin:0 0 16px}
+.pokemon-picker{width:min(900px,94vw);max-height:88vh;overflow:auto;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px}
+.pokemon-picker::backdrop{background:#020713c9}
+.pokemon-picker header,.pokemon-picker footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pokemon-picker h2{margin:0;font-size:clamp(22px,3vw,34px)}
+.pokemon-picker input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+.picker-versions{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-height:52vh;overflow:auto;margin:15px 0}
+.picker-versions button{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:7px;gap:4px}
+.picker-versions img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain}
+.picker-versions small{font-size:11px;color:var(--muted)}
+.picker-versions button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pokemon-picker button:disabled{opacity:.5;cursor:default}

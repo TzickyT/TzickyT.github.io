@@ -1,0 +1,34 @@
+/* Artwork rotates automatically on all three pages. */
+.tcg .character-controls,.tcg .spotlight-controls{display:none}
+@media(max-width:800px){
+  .tcg .showcase-hero{
+    min-height:clamp(340px,50vw,380px);
+    padding:42px 20px 28px;
+    align-items:center;
+  }
+  .tcg .showcase-hero .hero-content{width:76%;max-width:460px}
+  .tcg .showcase-hero h1{font-size:clamp(30px,5.5vw,46px);line-height:.98;margin:10px 0}
+  .tcg .showcase-hero p{font-size:clamp(13px,2.1vw,16px);line-height:1.45;margin:10px 0 14px}
+  .tcg .showcase-hero .eyebrow{font-size:10px}
+  .tcg .showcase-hero .hero-actions{gap:7px}
+  .tcg .showcase-hero .action{padding:9px 12px;font-size:13px}
+  .tcg .character-showcase .character-layer{
+    top:0;right:0;bottom:0;height:93%;width:58%;
+    object-position:right bottom;opacity:0
+  }
+  .tcg .character-showcase .character-layer.active{opacity:.9}
+  .tcg .character-showcase .hero-scene::after{
+    background:linear-gradient(90deg,var(--deep) 0%,color-mix(in srgb,var(--deep) 77%,transparent) 25%,color-mix(in srgb,var(--deep) 20%,transparent) 63%,transparent 100%),
+      linear-gradient(0deg,var(--deep),transparent 30%);
+  }
+  .tcg .character-caption,.tcg .spotlight-credit{top:9px;right:10px;left:auto;font-size:11px;padding:4px 8px}
+  .tcg .magic-spotlight .spotlight-layer{inset:0;background-position:65% center}
+  .tcg .magic-spotlight .hero-scene::before{
+    background:linear-gradient(90deg,#0b0c19f5,#0b0c19b8 35%,#0b0c1940 80%),linear-gradient(0deg,#0b0c19,transparent 30%)
+  }
+}
+@media(max-width:480px){
+  .tcg .showcase-hero{padding-left:16px;padding-right:16px}
+  .tcg .showcase-hero .hero-content{width:90%}
+  .tcg .character-showcase .character-layer{width:62%;height:88%}
+}
