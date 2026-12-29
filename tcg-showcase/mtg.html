@@ -791,8 +791,137 @@ const D=[
 1 Tragic Poet
 1 True Conviction
 1 Weathered Wayfarer`],
-['nkd6NdxYkkCh7zvHl0yV4Q','Zimone B1','Zimone, Quandrix Prodigy','Y2XDW',``],
-['5h5DsW5yPEOI3T1EQXBn1w','Hermes: The Bird watcher','Hermes, Overseer of Elpis','VBx3O',``],
+["nkd6NdxYkkCh7zvHl0yV4Q","Zimone Cycling","Zimone, Quandrix Prodigy","Y2XDW",`1 Zimone, Quandrix Prodigy
+1 Aetherize
+1 Aura of Dominion
+1 Avatar of Burgeoning Echoes
+1 Balamb T-Rexaur
+1 Budoka Gardener // Dokai, Weaver of Life
+1 Calming Verse
+1 Case of the Locked Hothouse
+1 Daggermaw Megalodon
+1 Elvish Aberration
+1 Eureka Moment
+1 Fact or Fiction
+1 Famished Worldsire
+23 Forest
+1 Formless Genesis
+1 Freed from the Real
+1 Generous Ent
+1 Giant Koi
+1 Gretchen Titchwillow
+1 Growth Spiral
+1 Horn of Greed
+1 Ice Flan
+23 Island
+1 Jadzi, Oracle of Arcavios // Journey to the Oracle
+1 Jolrael, Mwonvuli Recluse
+1 Kiora's Follower
+1 Koma, World-Eater
+1 Lórien Revealed
+1 Lunar Hatchling
+1 Marauding Brinefang
+1 Mental Journey
+1 Monstrosity of the Lake
+1 Orchard Strider
+1 Pemmin's Aura
+1 Perplexing Test
+1 Planar Genesis
+1 Praetor's Counsel
+1 Quandrix Command
+1 Rampaging Baloths
+1 Saber-Tooth Moose-Lion
+1 Sandman, Shifting Scoundrel
+1 Shardless Outlander
+1 Shoreline Ranger
+1 Step Through
+1 Tatyova, Benthic Druid
+1 Thranduil, Sindarin Liege // Silvan Rally
+1 Thranduil's Company
+1 Tidal Terror
+1 Timberland Ancient
+1 Topiary Panther
+1 Traumatic Visions
+1 Uro, Titan of Nature's Wrath
+1 Wirewood Guardian
+1 Wrenn and Seven
+1 Zimone, All-Questioning
+1 Zimone, Mystery Unraveler`],
+["5h5DsW5yPEOI3T1EQXBn1w","Hermes: The Bird watcher","Hermes, Overseer of Elpis","VBx3O",`1 Hermes, Overseer of Elpis
+1 Arcane Denial
+1 Arcane Signet
+1 Archaeomancer
+1 Archmage Emeritus
+1 Ashnod's Altar
+1 Brainstorm
+1 Burnished Hart
+1 Chart a Course
+1 Coldsteel Heart
+1 Commander's Sphere
+1 Commit // Memory
+1 Complicate
+1 Compulsion
+1 Compulsive Research
+1 Consecrated Sphinx
+1 Consider
+1 Countervailing Winds
+1 Curator of Mysteries
+1 Curiosity Crafter
+1 Curse of the Swine
+1 Defiler of Dreams
+1 Drake Haven
+1 Evolving Wilds
+1 Fact or Fiction
+1 Finale of Revelation
+1 Flux
+1 Frantic Search
+1 Gilded Lotus
+1 Glimpse of Freedom
+1 Hedron Archive
+1 High Tide
+26 Island
+1 Isochron Scepter
+1 Jace, Vryn's Prodigy // Jace, Telepath Unbound
+1 Jace, Wielder of Mysteries
+1 Lonely Sandbar
+1 Mage's Guile
+1 Mind Stone
+1 Murder of Crows
+1 Mystic Remora
+1 Mystic Sanctuary
+1 Mystical Tutor
+1 Nimble Obstructionist
+1 Obsessive Search
+1 Ominous Seas
+1 Opt
+1 Preordain
+1 Primal Amulet // Primal Wellspring
+1 Proft's Eidetic Memory
+1 Psychic Corrosion
+1 Pull from Tomorrow
+1 Refute
+1 Reliquary Tower
+1 Rhystic Study
+1 Sage of the Falls
+1 Scroll Rack
+1 Serum Visions
+1 Sol Ring
+1 Solve the Equation
+1 Soul-Guide Lantern
+1 Sphinx's Tutelage
+1 Stone of Erech
+1 Teferi's Ageless Insight
+1 Teferi's Tutelage
+1 Terramorphic Expanse
+1 Thassa's Intervention
+1 The Biblioplex
+1 Think Twice
+1 Thirst for Discovery
+1 Time Reversal
+1 Time Spiral
+1 Treasure Cruise
+1 Windfall
+1 Windrider Wizard`],
 ['QrsDpeQcx02S95xLDLx4mQ','Emmara, the Soul Tapper 3.0','Emmara, Soul of the Accord','kOJno',`1 Alms Collector
 1 Archivist of Oghma
 1 Ash Barrens
@@ -922,6 +1051,38 @@ function addPage(){
 }
 const parse=t=>t.split('\n').map(l=>l.trim().match(/^(\d+)x?\s+(.+?)(\s+\([A-Za-z0-9]+\).*)?$/)).filter(Boolean).map(m=>({q:+m[1],n:m[2]}));
 const pips=n=>((C[key(n)]||{}).color_identity||[]).map(x=>'<span class="pip" title="'+x+'" style="background:'+PIP[x]+'"></span>').join('');
+// Fill gaps in the local card catalog for newly added deck lists.
+const catalogRequests = new Map();
+async function ensureDeckCards(cards) {
+  const missing = [...new Set(cards.map(c => key(c.n)))].filter(n => !C[n]);
+  if (!missing.length) return;
+  const requestKey = missing.slice().sort().join('|');
+  if (catalogRequests.has(requestKey)) return catalogRequests.get(requestKey);
+  const request = (async () => {
+    for (let i=0; i<missing.length; i+=75) {
+      if (i) await new Promise(resolve => setTimeout(resolve,150));
+      const response = await fetch('https://api.scryfall.com/cards/collection', {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({identifiers:missing.slice(i,i+75).map(name=>({name}))}),
+        signal:AbortSignal.timeout(15000)
+      });
+      if (!response.ok) throw new Error('Card lookup failed');
+      const result = await response.json();
+      for (const card of result.data || []) {
+        const face = card.card_faces?.[0];
+        const images = card.image_uris || face?.image_uris;
+        C[key(card.name)] = {
+          ...card, image_uris:images,
+          image:images?.normal, small:images?.small
+        };
+        if (face?.name) C[key(face.name)] = C[key(card.name)];
+      }
+    }
+  })();
+  catalogRequests.set(requestKey,request);
+  try { await request; } finally { catalogRequests.delete(requestKey); }
+}
 async function show(){
   peek.style.display='none';
   const id=location.hash.slice(1),d=D.find(x=>x[0]===id);
@@ -947,6 +1108,12 @@ async function show(){
     return;
   }
   const cards=parse(d[4]);
+  if (d[0]==='nkd6NdxYkkCh7zvHl0yV4Q' || d[0]==='5h5DsW5yPEOI3T1EQXBn1w') {
+    app.textContent='Loading card images…';
+    try { await ensureDeckCards(cards); }
+    catch (error) { console.warn('Some card images could not be loaded',error); }
+    if (location.hash.slice(1)!==id) return;
+  }
   renderMagicDeck(app,d,cards,C,{key,art,about:ABOUT});
 }
 
