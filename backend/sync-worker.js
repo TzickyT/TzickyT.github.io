@@ -72,7 +72,7 @@ export default {
     const out = (b, s = 200, cache = "public, max-age=60") => new Response(b, { status: s, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": cache } });
     const err = (m, s) => out(JSON.stringify({ error: m }), s, "no-store");
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    if (req.method === "GET") {
+    if (req.method === "GET" && p !== "/backup-site") {
       if (p === "/live" || p === "/steam" || p === "/data") return out(await env.KV.get(p.slice(1)) || "{}");
       if (p.startsWith("/img/")) {
         const v = await env.KV.get("img:" + p.slice(5)), m = v && /^data:([\w\/+.-]+);base64,(.+)$/.exec(v);
@@ -97,6 +97,27 @@ export default {
     }
     const [exp, sig] = (req.headers.get("Authorization") || "").replace("Bearer ", "").split(".");
     if (!(exp && Date.now() < +exp && sig && eq(sig, await sign(env, exp)))) return err("Not logged in", 401);
+    if (req.method === "GET" && p === "/backup-site") {
+      try {
+        const r = await fetch("https://codeload.github.com/TzickyT/TzickyT.github.io/zip/refs/heads/main", { redirect: "follow" });
+        if (!r.ok || !r.body) return err("GitHub archive unavailable", 502);
+        return new Response(r.body, { headers: { ...cors, "Content-Type": "application/zip", "Cache-Control": "no-store" } });
+      } catch { return err("GitHub archive unavailable", 502); }
+    }
+    if (req.method === "POST" && p === "/backup-restore") {
+      const j = await req.json().catch(() => ({}));
+      const allowed = ["streamers", "games", "posts", "gallery"];
+      const incoming = j.data;
+      if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return err("Bad backup", 400);
+      const keys = Object.keys(incoming);
+      if (!keys.length || keys.some(k => !allowed.includes(k) || !Array.isArray(incoming[k]) || incoming[k].length > 500))
+        return err("Bad backup", 400);
+      const current = JSON.parse(await env.KV.get("data") || "{}");
+      for (const k of keys) await env.KV.put("prev:" + k, JSON.stringify(current[k] || []));
+      for (const k of keys) current[k] = incoming[k];
+      await env.KV.put("data", JSON.stringify(current));
+      return out('{"ok":true}', 200, "no-store");
+    }
     if (req.method === "PUT" && p === "/data") {
       const j = await req.json().catch(() => ({}));
       if (!["streamers", "games", "posts", "gallery"].includes(j.collection) || !Array.isArray(j.items) || j.items.length > 500) return err("Bad data", 400);
