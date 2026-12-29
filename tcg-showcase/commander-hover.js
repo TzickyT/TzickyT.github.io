@@ -16,6 +16,11 @@
     const match = Object.keys(files).find(key => name === key || name.startsWith(key + ','));
     if (!match) return;
     prepared.add(link);
+    // Use the extracted first frame as the lightweight thumbnail.
+    // Keep the existing artwork if a thumbnail is missing.
+    const original = img.src;
+    img.addEventListener('error', () => { if (img.src !== original) img.src = original; });
+    img.src = 'commander-video/' + files[match] + '.jpg';
     const frame = document.createElement('span');
     frame.className = 'commander-hover-frame';
     img.before(frame);

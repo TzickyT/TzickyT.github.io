@@ -928,7 +928,6 @@ async function show(){
     showDeckPage();
     document.getElementById('see').onclick=e=>{e.preventDefault();document.getElementById('decks').scrollIntoView({behavior:'smooth'});};
     document.getElementById('guide').onclick=e=>{e.preventDefault();document.getElementById('field-guide').scrollIntoView({behavior:'smooth'});};
-    Promise.resolve().then(()=>{if(location.hash.slice(1)!==id)return;document.querySelectorAll('#row .deck').forEach((el,i)=>{const d=daily()[i];if(!d)return;el.querySelector('img').src=art(d);el.querySelector('div').innerHTML='<b>'+esc(d[1])+'</b><small>'+esc(d[2])+'</small><br>'+pips(d[2]);});});
     return;
   }
   const cards=parse(d[4]);
