@@ -1,0 +1,81 @@
+/* Mobile layouts for the card archives and Promote. */
+.mobile-platform-label{display:none}
+@media(max-width:600px){
+  .tcg .sitebar{
+    display:flex;flex-direction:column;align-items:stretch;gap:7px;
+    padding:8px 14px;background:#1b1529;
+  }
+  .tcg .sitebar .archive-brand{justify-content:space-between}
+  .tcg .sitebar .archive-nav-logo{height:32px;width:auto}
+  .tcg .sitebar .archive-label{font-size:11px}
+  .tcg .sitebar .site-links{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  }
+  .tcg .sitebar .site-links a{
+    display:flex;align-items:center;justify-content:center;min-height:38px;
+    padding:6px 3px;border:1px solid var(--line);border-radius:7px;font-size:12px;
+  }
+  .tcg .showcase-hero{
+    min-height:270px;padding:24px 16px;align-items:center;
+  }
+  .tcg .showcase-hero .hero-content{width:100%;max-width:100%}
+  .tcg .showcase-hero h1{font-size:clamp(29px,8vw,42px);margin:10px 0;line-height:1}
+  .tcg .showcase-hero p{font-size:13px;line-height:1.5;margin:10px 0 14px;max-width:35ch}
+  .tcg .showcase-hero .hero-scene::after,
+  .tcg .magic-spotlight .hero-scene::before{
+    background:linear-gradient(90deg,#0b0b20e8,#0b0b2099 65%,#0b0b2044);
+  }
+  .tcg .hero-actions .action{min-height:42px;padding:8px 12px;font-size:12px}
+  .tcg .showcase-content{padding:24px 14px}
+  .tcg .info{grid-template-columns:1fr;gap:9px;margin-bottom:24px}
+  .tcg .info section{padding:14px}
+  .tcg .section-heading{align-items:start;gap:9px;flex-wrap:wrap}
+  .tcg .magic-decks .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .tcg .magic-decks .deck div{padding:9px}
+  .tcg .magic-decks .deck b{font-size:13px}
+  .tcg .magic-decks .deck small{font-size:11px}
+  #p-promote .wrap.wide{padding:0 12px}
+  #p-promote .spotlight-banner{
+    display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;
+    gap:10px 12px;min-height:0;padding:16px 12px;
+    background-color:#1b1430;border:1px solid #49365f;border-radius:12px;
+  }
+  #p-promote .spotlight-illustration{
+    position:absolute;right:0;bottom:0;width:48%;height:75%;
+    opacity:.18;z-index:-1;
+  }
+  #p-promote .spotlight-avatar{
+    position:relative;inset:auto;width:64px;height:64px;aspect-ratio:1;
+  }
+  #p-promote .spotlight-info{
+    position:relative;inset:auto;width:auto;min-width:0;
+  }
+  #p-promote .spotlight-name{font-size:24px}
+  #p-promote .spotlight-bio{font-size:13px}
+  #p-promote .spotlight-socials{
+    position:relative;inset:auto;width:100%;grid-column:1/-1;
+  }
+  #p-promote .spotlight-primary,
+  #p-promote .card-platforms{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;
+  }
+  #p-promote .spotlight-platform,#p-promote .card-platforms a{
+    display:flex;align-items:center;justify-content:center;min-height:44px;
+    padding:6px 3px;border:1px solid #62477e;border-radius:8px;
+    background:#251937;color:#fff;text-decoration:none;
+  }
+  #p-promote a.has-mobile-platform img{display:none}
+  #p-promote .mobile-platform-label{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    color:white;font:600 12px/1.2 Poppins,Arial,sans-serif;
+  }
+  #p-promote .mobile-platform-label svg{width:16px;height:16px;flex:none}
+  #p-promote .spotlight-secondary{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  #p-promote .spotlight-small-link{padding:6px 3px;text-align:center}
+  #p-promote .pgrid{grid-template-columns:1fr}
+  #p-promote .promote-tools{gap:8px}
+}
+@media(max-width:350px){
+  .tcg .magic-decks .row{grid-template-columns:1fr}
+  #p-promote .mobile-platform-label{font-size:11px;gap:2px}
+}
