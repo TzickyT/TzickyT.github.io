@@ -69,7 +69,7 @@
   function renderVersions() {
     const query=dialog.querySelector('input').value.toLowerCase();
     const list=dialog.querySelector('.picker-versions');list.replaceChildren();
-    for(const v of active.versions) {
+    for(const v of [...active.versions].sort((a,b)=>Number(!!b.pickerPriority)-Number(!!a.pickerPriority))) {
       if(!(v.name+' '+v.set+' '+v.id+' '+v.rarity).toLowerCase().includes(query))continue;
       const b=document.createElement('button');b.type='button';b.dataset.id=v.id;
       const img=document.createElement('img');img.src=v.image;img.alt=v.name;img.loading='lazy';
