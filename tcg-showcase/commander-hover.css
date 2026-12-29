@@ -1,0 +1,24 @@
+.commander-hover-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.tcg .magic-decks .commander-hover-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 626/350;
+  object-fit: cover;
+}
+.commander-hover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.commander-hover-frame.is-playing .commander-hover-video { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .commander-hover-video { display: none; }
+}
