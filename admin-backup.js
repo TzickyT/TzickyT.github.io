@@ -131,10 +131,10 @@
   }
   function mount() {
     const root=document.getElementById('adm');
-    if(!root || !root.querySelector('.atabs') || !token() || root.querySelector('#tz-backup')) return;
-    const panel=document.createElement('section');panel.id='tz-backup';
-    panel.style.cssText='border:1px solid #6849a0;border-radius:10px;padding:14px;margin:12px 0;background:#20133b;color:#fff';
-    panel.innerHTML='<strong>Website backup</strong><p style="font-size:.9em">Download your published GitHub files, saved admin content, uploaded images and this browser’s collection drafts.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pri" data-back="full">Download full backup</button><button type="button" data-back="data">Admin data only</button><button type="button" data-back="restore">Restore admin data</button></div><input type="file" accept=".zip,application/zip" hidden><p role="status" style="font-size:.9em"></p>';
+    const slot=root?.querySelector('#tz-backup-slot');
+    if(!slot || !token() || root.querySelector('#tz-backup')) return;
+    const panel=document.createElement('details');panel.id='tz-backup';panel.className='tz-backup';
+    panel.innerHTML='<summary><span>Website backup</span><small>Download or restore</small></summary><p style="font-size:.9em">Download your published GitHub files, saved admin content, uploaded images and this browser’s collection drafts.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pri" data-back="full">Download full backup</button><button type="button" data-back="data">Admin data only</button><button type="button" data-back="restore">Restore admin data</button></div><input type="file" accept=".zip,application/zip" hidden><p role="status" style="font-size:.9em"></p>';
     const status=panel.querySelector('[role=status]'), input=panel.querySelector('input');
     async function run(fn) {
       const buttons=[...panel.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
@@ -145,7 +145,7 @@
     panel.querySelector('[data-back=data]').onclick=()=>run(()=>backup(false,status));
     panel.querySelector('[data-back=restore]').onclick=()=>input.click();
     input.onchange=()=>{const f=input.files[0];input.value='';if(f)run(()=>restore(f,status));};
-    root.querySelector('.atabs').after(panel);
+    slot.append(panel);
   }
   function start() {
     const root=document.getElementById('adm');if(!root)return;
