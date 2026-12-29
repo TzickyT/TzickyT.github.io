@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const mode = window.TCG_MODE;
-  const pageSize = 48;
+  const binderView = () => mode === "pokemon" || (mode === "onepiece" && group === "all");
   let cards = [], page = 1, group = 'all', ownership = 'all', query = '';
   const progress=document.createElement('section');
   progress.className='collection-progress';
@@ -38,6 +38,8 @@
     const filtered = cards.filter(c => (group === 'all' || groupName(c) === group) &&
       (ownership === 'all' || (ownership === 'owned') === c.owned) &&
       (c.name + ' ' + c.set + ' ' + groupName(c) + ' ' + c.id + ' ' + (c.searchText||'')).toLowerCase().includes(query));
+    const pageSize = binderView() ? 9 : 48;
+    $('grid').classList.toggle('is-binder',binderView());
     const total = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page,total);
     const part = filtered.slice((page-1)*pageSize,page*pageSize);
@@ -53,7 +55,7 @@
       ).join('')+'</div></section>'
     ).join('') || '<p>No matching cards. Try another filter.</p>';
     $('count').textContent = filtered.length+' cards · '+cards.filter(c=>c.owned).length+' marked owned';
-    $('pages').innerHTML = '<button data-page="prev" '+(page===1?'disabled':'')+'>← Previous</button><span>Page '+page+' / '+total+'</span><button data-page="next" '+(page===total?'disabled':'')+'>Next →</button>';
+    $('pages').innerHTML = '<button data-page="prev" '+(page===1?'disabled':'')+'>← Previous</button><span>'+(binderView()?'Binder page ':'Page ')+page+' / '+total+'</span><button data-page="next" '+(page===total?'disabled':'')+'>Next →</button>';
   }
   function setup() {
     const names = mode === 'onepiece' ? [...Object.keys(window.ONE_PIECE_ARCS),'Unassigned'] : ['Illustration Rare','Special Illustration Rare','Full Art / Ultra Rare','Standard art'];
