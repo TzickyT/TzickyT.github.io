@@ -31,7 +31,7 @@
   }
   function groupName(c) { return mode === 'onepiece' ? c.arc : c.category; }
   function pokemonCard(c) {
-    return '<article class="c '+(c.owned?'':'no')+'"><button class="pokemon-card-choice" type="button" data-dex="'+c.dex[0]+'" aria-label="Choose a card for '+escape(c.name)+'"><img loading="lazy" src="'+escape(c.image)+'" alt="'+escape(c.name)+' card"><b>'+escape(c.name)+'</b><small>Pokédex #'+String(c.dex[0]).padStart(3,'0')+'</small><small>'+escape(c.set)+' · '+escape(c.id)+'</small><small>'+ (c.owned?'Owned':'Looking for')+' · '+c.versions+' versions</small><span class="choose-label">Choose card</span></button></article>';
+    return '<article class="c '+(c.owned?'':'no')+'"><button class="pokemon-card-choice" type="button" data-dex="'+c.dex[0]+'" aria-label="View all versions of '+escape(c.name)+'" title="View all versions"><img loading="lazy" src="'+escape(c.image)+'" alt="'+escape(c.name)+' card"><span class="pokemon-card-heading"><b>'+escape(c.name)+'</b><span>#'+String(c.dex[0]).padStart(3,'0')+'</span></span><span class="pokemon-card-set">'+escape(c.cardSet)+' - '+escape(c.id)+'</span><span class="pokemon-card-status">'+(c.owned?'Owned':'Not owned')+'</span></button></article>';
   }
   function render() {
     updateProgress();
@@ -82,7 +82,7 @@
       cards=api.groups.map(g=>{
         const c=api.display(g);
         const category=rank[c.rarity]===0?'Illustration Rare':rank[c.rarity]===1?'Special Illustration Rare':g.defaults.includes(c)&&c.rarity!=='Standard art'?'Full Art / Ultra Rare':'Standard art';
-        return {...c,name:g.name,owned:!!api.chosen(g),category,versions:g.versions.length,set:c.set+' · '+c.rarity,searchText:g.versions.map(v=>v.name+' '+v.set+' '+v.id).join(' ')};
+        return {...c,name:g.name,owned:!!api.chosen(g),category,versions:g.versions.length,cardSet:c.set,set:c.set+' · '+c.rarity,searchText:g.versions.map(v=>v.name+' '+v.set+' '+v.id).join(' ')};
       });
     }
     rebuild();

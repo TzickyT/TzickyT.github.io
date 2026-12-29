@@ -38,6 +38,46 @@
   margin: 0 0 7px;
 }
 .tcg #grid.is-binder .pokemon-card-choice { width: 100%; }
+.tcg #grid.is-binder .pokemon-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px;
+  color: #fff;
+  font-weight: 700;
+}
+.tcg #grid.is-binder .pokemon-card-heading span {
+  flex: none;
+  color: #b6aabe;
+  font-size: clamp(10px,1.15vw,13px);
+}
+.tcg #grid.is-binder .pokemon-card-set,
+.tcg #grid.is-binder .pokemon-card-status {
+  display: block;
+  color: #c8bcd1;
+  font-size: clamp(10px,1.1vw,12px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.tcg #grid.is-binder .pokemon-card-status { margin-top: 2px; }
+.tcg #grid.is-binder .c:not(.no) .pokemon-card-status { color: #c5a6ff; }
+.tcg #grid.is-binder .pokemon-card-choice:focus-visible {
+  outline: 2px solid #c5a6ff;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+.tcg #grid.is-binder .c.no img {
+  filter: grayscale(75%);
+  opacity: .7;
+  transition: filter .2s, opacity .2s;
+}
+.tcg #grid.is-binder .c.no:hover img,
+.tcg #grid.is-binder .c.no:focus-within img {
+  filter: none;
+  opacity: 1;
+}
+.tcg #grid.is-binder .c.no b,
+.tcg #grid.is-binder .c.no small { color: #b6aabe; }
 .tcg #grid.is-binder .c b {
   font-size: clamp(11px,1.4vw,15px);
   line-height: 1.25;
