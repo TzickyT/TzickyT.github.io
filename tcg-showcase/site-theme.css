@@ -42,3 +42,7 @@ body.tcg.onepiece,body.tcg.magic,body.tcg.pokemon{
 .tcg .archive-brand{display:flex;align-items:center;gap:12px}
 .tcg .archive-brand .brand{display:inline-flex}
 .tcg .archive-label{color:#e1d3ff;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:default}
+.collection-progress{display:grid;gap:8px;margin:20px 0;padding:16px 20px;background:var(--panel,#211638);border:1px solid var(--line,#49356b);border-radius:10px}
+.collection-progress h3,.collection-progress p{margin:0}
+.collection-progress p{font-size:14px;color:var(--muted,#d6c6ef)}
+.collection-progress progress{width:100%;height:12px;accent-color:var(--accent,#a477ed)}

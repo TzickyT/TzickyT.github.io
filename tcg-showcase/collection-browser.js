@@ -3,6 +3,20 @@
   const mode = window.TCG_MODE;
   const pageSize = 48;
   let cards = [], page = 1, group = 'all', ownership = 'all', query = '';
+  const progress=document.createElement('section');
+  progress.className='collection-progress';
+  const progressTitle=document.createElement('h3');
+  progressTitle.textContent=mode==='pokemon'?'Pokédex progress':'Character collection progress';
+  const progressText=document.createElement('p');progressText.setAttribute('aria-live','polite');
+  const progressBar=document.createElement('progress');progressBar.setAttribute('aria-label',progressTitle.textContent);
+  progress.append(progressTitle,progressText,progressBar);
+  document.querySelector('#collection .collection-tools').before(progress);
+  function updateProgress(){
+    const total=cards.length,owned=cards.filter(c=>c.owned).length;
+    const percent=total?Math.round(owned/total*100):0;
+    progressText.textContent=owned+' of '+total+' collected · '+percent+'% complete · '+(total-owned)+' remaining';
+    progressBar.max=Math.max(1,total);progressBar.value=owned;
+  }
   const normalize = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ownedLines = OWNED.trim().split('\n').map(s=>s.trim()).filter(Boolean);
@@ -20,6 +34,7 @@
     return '<article class="c '+(c.owned?'':'no')+'"><button class="pokemon-card-choice" type="button" data-dex="'+c.dex[0]+'" aria-label="Choose a card for '+escape(c.name)+'"><img loading="lazy" src="'+escape(c.image)+'" alt="'+escape(c.name)+' card"><b>'+escape(c.name)+'</b><small>Pokédex #'+String(c.dex[0]).padStart(3,'0')+'</small><small>'+escape(c.set)+' · '+escape(c.id)+'</small><small>'+ (c.owned?'Owned':'Looking for')+' · '+c.versions+' versions</small><span class="choose-label">Choose card</span></button></article>';
   }
   function render() {
+    updateProgress();
     const filtered = cards.filter(c => (group === 'all' || groupName(c) === group) &&
       (ownership === 'all' || (ownership === 'owned') === c.owned) &&
       (c.name + ' ' + c.set + ' ' + groupName(c) + ' ' + c.id).toLowerCase().includes(query));
