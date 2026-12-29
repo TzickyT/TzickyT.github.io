@@ -11,16 +11,40 @@
   function icon(path) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
   }
+  function navigation(key) {
+    const labels=['TCG','APB','Black Desert','Streamers','Games','Blog','Gallery'];
+    return '<nav class="tz-admin-nav" aria-label="Admin sections">'+sections.map(([id],i)=>
+      '<button type="button" data-t="'+id+'"'+(id===key?' class="is-current" aria-current="page"':'')+'>'+labels[i]+'</button>'
+    ).join('')+'<button type="button" class="tz-admin-logout" data-out="1">Log out</button></nav>';
+  }
+  function mountNavigation(root,key) {
+    const host=document.getElementById('tz-admin-header-nav');
+    if(!host)return;
+    host.innerHTML=navigation(key);host.hidden=false;
+    host.onclick=e=>{
+      const b=e.target.closest('button');if(!b)return;
+      const proxy=document.createElement('button');proxy.type='button';proxy.hidden=true;
+      if(b.dataset.out)proxy.dataset.out='1';else if(b.dataset.t)proxy.dataset.t=b.dataset.t;else return;
+      root.appendChild(proxy);proxy.click();
+    };
+  }
+  function clearNavigation() {
+    const host=document.getElementById('tz-admin-header-nav');
+    if(host){host.hidden=true;host.replaceChildren();host.onclick=null;}
+  }
+  window.addEventListener('hashchange',()=>{if(location.hash!=='#admin')clearNavigation();});
   function home(root) {
-    root.innerHTML='<div class="tz-admin-home"><header class="tz-admin-greeting"><div><span class="tz-admin-eyebrow">Creator dashboard</span><h2>Oh hi Tzicky! You logged in.</h2><p>What shall we update today?</p></div><button type="button" data-out="1">Log out</button></header>'+
+    mountNavigation(root,'home');
+    root.innerHTML='<div class="tz-admin-home"><header class="tz-admin-greeting"><div><span class="tz-admin-eyebrow">Creator dashboard</span><h2>Oh hi Tzicky! You logged in.</h2><p>What shall we update today?</p></div></header>'+
       '<div class="tz-admin-grid">'+sections.map(([key,title,desc,path])=>
         '<button type="button" class="tz-admin-card" data-t="'+key+'"><span class="tz-admin-icon">'+icon(path)+'</span><span class="tz-admin-card-text"><strong>'+title+'</strong><small>'+desc+'</small></span><span class="tz-admin-arrow" aria-hidden="true">›</span></button>').join('')+
       '</div><div id="tz-backup-slot"></div></div>';
   }
   function editor(root,key) {
+    mountNavigation(root,key);
     const first=root.querySelector('.atabs');if(first)first.remove();
     const title=sections.find(s=>s[0]===key)?.[1]||'Editor';
-    root.insertAdjacentHTML('afterbegin','<div class="tz-admin-editor-head"><button type="button" data-t="home">← Back to all sections</button><h2>'+title+'</h2></div>');
+    root.insertAdjacentHTML('afterbegin','<div class="tz-admin-editor-head"><button type="button" data-t="home">← Dashboard</button><h2>'+title+'</h2></div>');
   }
-  window.TzickyAdminDashboard={home,editor};
+  window.TzickyAdminDashboard={home,editor,clearNavigation};
 })();

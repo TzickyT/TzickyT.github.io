@@ -443,7 +443,7 @@ margin:44px auto 0;max-width:940px;background:var(--ink);border:1px solid var(--
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-    </nav>
+    </nav><div id="tz-admin-header-nav" hidden></div>
     
   </div>
 </header>
@@ -1454,7 +1454,7 @@ async function seed(){msg('Importing…');var L=[],x,im,q;
   if(cur==='posts'){q=document.querySelectorAll('#p-blog .post');for(x of q){im=x.querySelector('.thumb img');L.push({title:x.querySelector('h3').textContent,date:x.querySelector('.meta').textContent.split(' · ')[1]||'',img:im?await keep(im.src):'',text:[].map.call(x.querySelectorAll('.txt > p:not(.meta)'),plain).join('\n\n')});}}
   if(cur==='gallery'){q=document.querySelectorAll('#p-gallery .strip img');for(im of q)L.push({img:await keep(im.src),section:'art',alt:im.alt});q=document.querySelectorAll('#p-gallery .mosaic img');for(im of q)L.push({img:await keep(im.src),section:'irl',alt:im.alt});}
   D[cur]=L;renderApp();msg('Imported. Press Save changes to keep it.');}
-function renderLogin(){root.innerHTML='<div class="tz-admin-greeting"><div><span class="tz-admin-eyebrow">Creator dashboard</span><h2>Admin sign in</h2><p>Log in to manage your website.</p></div></div><div class="it"><label>Password<input type="password" id="pw"></label><button class="pri" id="lg">Log in</button> <span class="am"></span></div>';
+function renderLogin(){window.TzickyAdminDashboard.clearNavigation();root.innerHTML='<div class="tz-admin-greeting"><div><span class="tz-admin-eyebrow">Creator dashboard</span><h2>Admin sign in</h2><p>Log in to manage your website.</p></div></div><div class="it"><label>Password<input type="password" id="pw"></label><button class="pri" id="lg">Log in</button> <span class="am"></span></div>';
   var go=function(){fetch(A+'/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:root.querySelector('#pw').value})}).then(function(r){return r.json();}).then(function(j){if(!j.token)throw new Error(j.error||'Login failed');tok=j.token;try{sessionStorage.setItem('tzt',tok);}catch(e){}openApp();}).catch(function(e){msg(e.message);});};
   root.querySelector('#lg').onclick=go;root.querySelector('#pw').onkeydown=function(e){if(e.key==='Enter')go();};}
 function openApp(){return fetch(A+'/data',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Could not load saved content. Please try again.');return r.json();}).then(loadEditorContent).catch(function(e){root.innerHTML='<p class="am"></p>';msg(e.message);});}

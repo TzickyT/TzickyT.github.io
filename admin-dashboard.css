@@ -1,7 +1,19 @@
 #p-admin > .wrap { max-width: 1040px; }
 #p-admin .adm { max-width: 920px; margin-inline: auto; }
-body:has(#p-admin.on) .top .in nav { display: none; }
+body:has(#p-admin.on) .top .in > nav { display: none; }
+body:has(#p-admin.on) .top .in { grid-template-columns: 1fr auto; }
 .top .logo-link { display: inline-flex; align-items: center; }
+#tz-admin-header-nav[hidden] { display: none; }
+body:not(:has(#p-admin.on)) #tz-admin-header-nav { display: none; }
+#tz-admin-header-nav { min-width: 0; max-width: min(78vw, 100%); justify-self: end; }
+#tz-admin-header-nav .tz-admin-nav { display: flex; align-items: center; gap: 3px; overflow-x: auto; }
+#tz-admin-header-nav .tz-admin-nav button { flex: 0 0 auto; padding: 7px 12px; font-family: "Oswald","Arial Narrow",Arial,sans-serif; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .025em; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #d9ccff; cursor: pointer; }
+#tz-admin-header-nav .tz-admin-nav button:hover, #tz-admin-header-nav .tz-admin-nav button:focus-visible { background: #302046; color: #fff; }
+#tz-admin-header-nav .tz-admin-nav button.is-current { background: #392455; border-color: #7955aa; color: white; }
+@media(max-width: 760px) {
+  body:has(#p-admin.on) .top .in { grid-template-columns: auto minmax(0,1fr); gap: 8px; padding: 6px 12px; }
+  #tz-admin-header-nav { max-width: 100%; width: 100%; }
+}
 .tz-admin-home, .tz-admin-editor-head { color: #fff; }
 .tz-admin-greeting { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 0 0 26px; }
 .tz-admin-eyebrow { color: #c5a5ff; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
