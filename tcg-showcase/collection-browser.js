@@ -37,7 +37,7 @@
     updateProgress();
     const filtered = cards.filter(c => (group === 'all' || groupName(c) === group) &&
       (ownership === 'all' || (ownership === 'owned') === c.owned) &&
-      (c.name + ' ' + c.set + ' ' + groupName(c) + ' ' + c.id).toLowerCase().includes(query));
+      (c.name + ' ' + c.set + ' ' + groupName(c) + ' ' + c.id + ' ' + (c.searchText||'')).toLowerCase().includes(query));
     const total = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page,total);
     const part = filtered.slice((page-1)*pageSize,page*pageSize);
@@ -80,7 +80,7 @@
       cards=api.groups.map(g=>{
         const c=api.display(g);
         const category=rank[c.rarity]===0?'Illustration Rare':rank[c.rarity]===1?'Special Illustration Rare':g.defaults.includes(c)&&c.rarity!=='Standard art'?'Full Art / Ultra Rare':'Standard art';
-        return {...c,name:g.name,owned:!!api.chosen(g),category,versions:g.versions.length,set:c.set+' · '+c.rarity};
+        return {...c,name:g.name,owned:!!api.chosen(g),category,versions:g.versions.length,set:c.set+' · '+c.rarity,searchText:g.versions.map(v=>v.name+' '+v.set+' '+v.id).join(' ')};
       });
     }
     rebuild();

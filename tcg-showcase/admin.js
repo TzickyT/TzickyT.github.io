@@ -7,7 +7,7 @@
   function owned(g){return game==='pokemon'?pk.chosen(g):op.chosen(g,selections);}
   function render(){
     const query=$('admin-search').value.trim().toLowerCase(),filter=$('admin-filter').value;
-    const groups=(game==='pokemon'?pk.groups:oneGroups).filter(g=>g.name.toLowerCase().includes(query)&&(filter==='all'||(filter==='owned')===!!owned(g)));
+    const groups=(game==='pokemon'?pk.groups:oneGroups).filter(g=>(g.name+' '+g.versions.map(v=>v.name+' '+v.id+' '+(v.set||'')).join(' ')).toLowerCase().includes(query)&&(filter==='all'||(filter==='owned')===!!owned(g)));
     const pages=Math.max(1,Math.ceil(groups.length/size));page=Math.min(page,pages);
     const list=$('admin-list');list.replaceChildren();
     for(const g of groups.slice((page-1)*size,page*size)){
