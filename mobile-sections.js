@@ -22,15 +22,3 @@
   const promote=document.getElementById('p-promote');
   if(promote) new MutationObserver(scan).observe(promote,{childList:true,subtree:true});
 })();
-
-// Place the existing controls after the cards, keeping their event handlers.
-(() => {
-  const grid = document.getElementById('pgrid');
-  const page = document.getElementById('ptxt');
-  const controls = page?.closest('.chips');
-  if (!grid || !controls) return;
-  controls.classList.add('promote-pagination');
-  controls.setAttribute('role','navigation');
-  controls.setAttribute('aria-label','Streamer pages');
-  grid.after(controls);
-})();
