@@ -218,3 +218,46 @@
 /* Hide the year badge in site and Promote heroes. */
 .hero2 .site-edition { display:none !important; }
 #p-promote .spotlight-kicker::after { content:none !important; display:none !important; }
+
+/* Pagination below the Promote streamer cards. */
+#p-promote .promote-pagination {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:24px 0 12px !important;
+}
+#p-promote .promote-pagination .chip {
+  min-height:44px;
+  padding:10px 18px;
+  font-size:15px;
+  font-weight:600;
+}
+#p-promote .promote-pagination #ptxt {
+  font-size:16px;
+  font-weight:600;
+  margin:0 !important;
+}
+@media (max-width:600px) {
+  #p-promote .promote-pagination {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:10px;
+    width:100%;
+    padding:12px 0 16px;
+    border-top:1px solid #49365f;
+  }
+  #p-promote .promote-pagination .chip {
+    min-height:48px;
+    min-width:0;
+    padding:10px 12px;
+    font-size:16px;
+    touch-action:manipulation;
+  }
+  #p-promote .promote-pagination #ptxt {
+    font-size:16px;
+    text-align:center;
+    white-space:nowrap;
+  }
+}
