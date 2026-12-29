@@ -214,3 +214,7 @@
     opacity:1;
   }
 }
+
+/* Hide the year badge in site and Promote heroes. */
+.hero2 .site-edition { display:none !important; }
+#p-promote .spotlight-kicker::after { content:none !important; display:none !important; }
