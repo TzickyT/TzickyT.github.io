@@ -293,3 +293,39 @@ body>footer small{white-space:nowrap}
  .hero2 .char{left:auto;right:5%;height:135px;max-width:46%}
  .hero2 .avwrap{top:32px;right:12px}
 }
+
+/* Branded social links in the hero */
+.hero2 .cta {
+ gap: 7px;
+ align-items: center;
+}
+.hero2 .cta a {
+ display: block;
+ border-radius: 8px;
+ overflow: hidden;
+ border: 1px solid rgba(255,255,255,.22);
+ box-shadow: 0 2px 6px rgba(0,0,0,.24);
+ transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.hero2 .cta img {
+ display: block;
+ border-radius: inherit;
+}
+@media (hover:hover) {
+ .hero2 .cta a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.65);
+  box-shadow: 0 5px 12px rgba(0,0,0,.35);
+ }
+}
+.hero2 .cta a:focus-visible {
+ outline: 2px solid white;
+ outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+ .hero2 .cta a { transition: none; }
+}
+@media (max-width:700px) {
+ .hero2 .cta { gap: 6px; flex-wrap: wrap; }
+ .hero2 .cta a { border-radius: 9px; }
+}
