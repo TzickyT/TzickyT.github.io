@@ -105,3 +105,45 @@ main{padding-top:28px}#rank-title,#recent-title{scroll-margin-top:80px}
  .supporters-hero h1 {font-size:clamp(29px,7vw,39px)}
  .supporters-hero .lead {max-width:75%;font-size:13px}
 }
+/* Match the main site's desktop navigation dimensions. */
+@media (min-width: 861px) {
+  .site-top {
+    background: #151025f2;
+    border-bottom: 1px solid #55417a;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 6px 24px #0003;
+  }
+  .site-top .top-inner {
+    max-width: 1440px;
+    min-height: 68px;
+    padding: 8px clamp(16px, 3vw, 42px);
+    gap: 18px;
+  }
+  .site-top .site-logo {
+    height: 42px;
+    width: auto;
+    max-width: 145px;
+    object-fit: contain;
+    display: block;
+  }
+  .site-top nav {
+    gap: 4px;
+  }
+  .site-top nav a {
+    font: 700 19px/1 Barlow, "Arial Narrow", Arial, sans-serif;
+    letter-spacing: .045em;
+    padding: 10px 13px;
+    color: #d7c8ff;
+  }
+  .site-top nav a:hover,
+  .site-top nav a[aria-current] {
+    background: #382252;
+    color: #fff;
+  }
+  .site-top nav a[aria-current] {
+    box-shadow: inset 0 -2px 0 #b798ff;
+  }
+}
+@media (min-width: 861px) and (max-width: 900px) {
+  .site-top nav a { padding: 9px 10px; }
+}
