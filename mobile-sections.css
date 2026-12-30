@@ -261,3 +261,43 @@
     white-space:nowrap;
   }
 }
+
+/* Use the same spotlight label color at every screen width. */
+#p-promote .spotlight-kicker { color:#e9dcff !important; }
+
+/* Match the phone platform buttons on desktop Promote as well. */
+@media (min-width:601px) {
+  #p-promote a.has-mobile-platform img { display:none !important; }
+  #p-promote .spotlight-platform,
+  #p-promote .card-platforms a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:8px 12px;
+    border:1px solid #594476;
+    border-radius:8px;
+    background:#211731e8;
+    color:#fff;
+    text-decoration:none;
+  }
+  #p-promote .mobile-platform-label {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color:#fff;
+    font:600 13px/1.2 Poppins,Arial,sans-serif;
+  }
+  #p-promote .mobile-platform-label svg {
+    width:18px;
+    height:18px;
+    flex:none;
+  }
+  #p-promote .spotlight-platform:hover,
+  #p-promote .card-platforms a:hover {
+    background:#392653;
+    border-color:#a477ed;
+  }
+  #p-promote .promote-pagination .chip { min-height:48px; }
+}

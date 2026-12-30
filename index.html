@@ -1002,7 +1002,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
   function applyF(){page=1;renderList();}
 
   function fl(){}
-  function dayNum(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels'}).format(new Date()).split('-').map(Number);return Math.floor(Date.UTC(p[0],p[1]-1,p[2])/86400000);}
+  function dayNum(){return Math.floor(Date.now()/86400000);}
   function m32(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
   function rOrder(ids,r){var o=ids.slice(),R=m32(r*7919+13);for(var i=o.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),x=o[i];o[i]=o[j];o[j]=x;}return o;}
   function renderSpotlight(s){
@@ -1049,12 +1049,29 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     links.appendChild(extra);banner.appendChild(links);
     target.appendChild(banner);
   }
+  // One slot per unique streamer, with the same UTC day on every device.
   function pick(){
-    var n=STREAMERS.length;if(!n)return null;if(n===1)return STREAMERS[0];
-    var so=STREAMERS.slice().sort(function(a,b){return a.id>b.id?1:-1}),ids=so.map(function(s){return s.id}),d=dayNum(),r=Math.floor(d/n),o=rOrder(ids,r);
-    if(n>2&&r>0){var pv=rOrder(ids,r-1);if(o[0]===pv[n-1]){var x=o[0];o[0]=o[1];o[1]=x;}}
-    var pid=o[d%n],liveIds=o.filter(function(id){return so.some(function(s){return s.id===id&&s.live===true;});});if(liveIds.length)pid=liveIds[d%liveIds.length];return so.filter(function(s){return s.id===pid})[0]||null;
+    var byName=new Map();
+    STREAMERS.forEach(function(s){
+      var name=String(s.name||'').trim().toLowerCase();
+      if(name&&!byName.has(name))byName.set(name,s);
+    });
+    var names=Array.from(byName.keys()).sort();
+    if(!names.length)return null;
+    var startDay=Math.max(Math.floor(Date.UTC(2026,11,29)/86400000),
+      ...Array.from(byName.values()).map(function(s){
+        return Number.isInteger(s.rotationStartDay)?s.rotationStartDay:0;
+      }));
+    var order=rOrder(names,0);
+    var slot=((dayNum()-startDay)%order.length+order.length)%order.length;
+    return byName.get(order[slot]);
   }
+  var spotlightDay=dayNum();
+  setInterval(function(){
+    if(dayNum()!==spotlightDay){
+      spotlightDay=dayNum();renderSpotlight(pick());
+    }
+  },60000);
   if(STREAMERS.length){
     var sp=pick();renderSpotlight(sp);
     document.querySelectorAll('.chip[data-f]').forEach(function(b){b.addEventListener('click',function(){
@@ -1167,7 +1184,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     if(D.games&&D.games.length)GAMES=D.games.map(function(g){g.steam=String(g.steam||'').trim();return g;});
     if(D.posts&&D.posts.length)renderPosts(D.posts);
     if(D.gallery&&D.gallery.length)renderGallery(D.gallery);
-    renderList();var so=document.getElementById('sotd');so.textContent='';var sp2=pick();if(sp2)so.appendChild(card(sp2,true));renderGames();}
+    renderList();renderSpotlight(pick());renderGames();}
 
   function gStats(g){var s=g.st;if(!s)return '';var a=[s.release&&'Released '+s.release,s.reviews&&'Reviews: '+s.reviews,s.price,s.players!=null&&Number(s.players).toLocaleString('en-US')+' players',s.developer&&'By '+s.developer].filter(Boolean);return a.length?'<p style="font-size:11.5px">'+esc(a.join(' · '))+'</p>':'';}
   // The Promote list keeps its last-live order.
@@ -1312,7 +1329,25 @@ games:{n:'Games',nw:{t:''},f:[['t','Title'],['steam','Steam ID'],['ns','Not on S
 posts:{n:'Blog',nw:{title:''},f:[['title','Title'],['date','Date (for example Mar 29, 2024)'],['img','Picture','img'],['text','Text (a blank line starts a new paragraph)','area']]},
 gallery:{n:'Gallery',nw:{section:'art'},f:[['img','Picture','img'],['section','Section','sel:art:My Work / Art|irl:IRL / Personal'],['alt','Description']]}};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function api(m,p,b){return fetch(A+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok){if(r.status===401)tok='';throw new Error(j.error||'Error');}return j;});});}
+function apiRaw(m,p,b){return fetch(A+p,{method:m,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok){if(r.status===401)tok='';throw new Error(j.error||'Error');}return j;});});}
+
+// Persist the UTC cycle start with the shared streamer list on membership changes.
+async function api(m,p,b){
+  if(m==='PUT'&&p==='/data'&&b&&b.collection==='streamers'){
+    var current=await apiRaw('GET','/data');
+    var previous=Array.isArray(current.streamers)?current.streamers:[];
+    var normalize=function(items){return Array.from(new Set(items.map(function(s){
+      return String(s.name||'').trim().toLowerCase();
+    }).filter(Boolean))).sort().join('\n');};
+    var changed=normalize(previous)!==normalize(b.items);
+    var saved=previous.reduce(function(day,s){
+      return Number.isInteger(s.rotationStartDay)?Math.max(day,s.rotationStartDay):day;
+    },0);
+    var day=changed?Math.floor(Date.now()/86400000):saved;
+    if(day) b.items.forEach(function(s){s.rotationStartDay=day;});
+  }
+  return apiRaw(m,p,b);
+}
 function msg(t){var m=root.querySelector('.am');if(m)m.textContent=t;}
 function fileData(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.86));};i.onerror=rej;i.src=r.result;};r.onerror=rej;r.readAsDataURL(f);});}
 function up(d){return api('POST','/img',{data:d}).then(function(j){return A+'/img/'+j.id;});}
@@ -1671,5 +1706,5 @@ start();addEventListener('hashchange',start);
 })();
 
 </script>
-<link rel="stylesheet" href="mobile-sections.css?v=4"><script defer src="mobile-sections.js?v=4"></script></body>
+<link rel="stylesheet" href="mobile-sections.css?v=5"><script defer src="mobile-sections.js?v=5"></script></body>
 </html>
