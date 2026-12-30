@@ -873,6 +873,24 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function okImg(u){return typeof u==='string'&&u.indexOf('https://static-cdn.jtvnw.net/')===0;}
   function fmtDate(d){if(!d)return '';var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p=d.slice(0,10).split('-');return +p[2]+' '+m[+p[1]-1]+' '+p[0];}
+  function mergeBioLinks(s,bio){
+    var fields={'kick.com':'kick','youtube.com':'yt','youtu.be':'yt','tiktok.com':'tt','instagram.com':'ig',
+      'x.com':'tw','twitter.com':'tw','discord.com':'discord','discord.gg':'discord',
+      'deviantart.com':'deviantart','imvu.com':'imvu','steamcommunity.com':'steam','medal.tv':'medal','linktr.ee':'linktree'};
+    (String(bio||'').match(/https?:\/\/[^\s<>"']+/gi)||[]).forEach(function(raw){
+      var link=raw.replace(/[),.!?;:]+$/,'');
+      try{
+        var url=new URL(link),host=url.hostname.toLowerCase();
+        if(!/^https?:$/.test(url.protocol))return;
+        Object.keys(fields).some(function(domain){
+          if(host===domain||host.endsWith('.'+domain)){
+            var key=fields[domain];if(!s[key])s[key]=link;return true;
+          }
+          return false;
+        });
+      }catch(e){}
+    });
+  }
   function slinks(s){return [['Twitch','https://www.twitch.tv/'+s.name],['Kick',s.kick],['YouTube',s.yt],['TikTok',s.tt],['Instagram',s.ig],['X',s.tw],['Stats','https://twitchtracker.com/'+s.name]].filter(function(x){return /^https?:\/\/\S+$/i.test(x[1]||'');});}
   function openCreator(s,trigger){
     var dialog=mk('dialog','creator-dialog creator-profile-v2');
@@ -1110,7 +1128,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
   }
     renderGames();
   /* Live data from the sync Worker (falls back to the CSV snapshot if not set up or offline) */
-  var SYNC=window.TZ_API='REPLACE_WITH_SYNC_WORKER_URL';
+  var SYNC=window.TZ_API='https://tzickyt-sync.tzickyt.workers.dev';
   window.TZ={streamers:function(){return STREAMERS;},games:function(){return GAMES;}};
   function linkify(s){return s.replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');}
   var blogItems=[],blogPage=1,blogPageSize=5;
@@ -1168,14 +1186,14 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     if(D.games&&D.games.length)GAMES=D.games.map(function(g){g.steam=String(g.steam||'').trim();return g;});
     if(D.posts&&D.posts.length)renderPosts(D.posts);
     if(D.gallery&&D.gallery.length)renderGallery(D.gallery);
-    renderList();var so=document.getElementById('sotd');so.textContent='';var sp2=pick();if(sp2)so.appendChild(card(sp2,true));renderGames();}
+    renderList();var so=document.getElementById('sotd');so.textContent='';var sp2=pick();if(sp2)renderSpotlight(sp2);renderGames();}
 
   function gStats(g){var s=g.st;if(!s)return '';var a=[s.release&&'Released '+s.release,s.reviews&&'Reviews: '+s.reviews,s.price,s.players!=null&&Number(s.players).toLocaleString('en-US')+' players',s.developer&&'By '+s.developer].filter(Boolean);return a.length?'<p style="font-size:11.5px">'+esc(a.join(' · '))+'</p>':'';}
   // The Promote list keeps its last-live order.
   if(SYNC.indexOf('http')===0){
     fetch(SYNC+'/data').then(function(r){return r.json();}).catch(function(){return {};}).then(function(D){applyData(D);
     fetch(SYNC+'/live').then(function(r){return r.json();}).then(function(L){
-      STREAMERS.forEach(function(s){var u=L[s.name.toLowerCase()];if(!u)return;s.live=u.live;s.game=u.game;s.viewers=u.viewers;s.last=u.last||s.last;s.avatar=u.avatar||s.avatar;s.bio=u.bio||s.bio;s.v=u.verified;});
+      STREAMERS.forEach(function(s){var u=L[s.name.toLowerCase()];if(!u)return;s.live=u.live;s.game=u.game;s.viewers=u.viewers;s.last=u.last||s.last;s.avatar=u.avatar||s.avatar;s.bio=typeof u.bio==="string"?u.bio:s.bio;s.v=u.verified;mergeBioLinks(s,u.bio);});
       renderList();var so=document.getElementById('sotd');so.textContent='';var p=pick();if(p)renderSpotlight(p);
     }).catch(function(){});
     fetch(SYNC+'/steam').then(function(r){return r.json();}).then(function(M){GAMES.forEach(function(g){g.st=M[g.steam];});renderGames();}).catch(function(){});

@@ -41,3 +41,67 @@ main{padding-top:28px}#rank-title,#recent-title{scroll-margin-top:80px}
 @media(min-width:801px) and (max-width:1049px){.platform-rankings{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(min-width:1050px){.platform-rankings{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Use the same full-width hero layout as the main site. */
+.supporters-hero.hero2 {
+ position:relative; isolation:isolate; overflow:hidden;
+ width:100%; max-width:none; height:clamp(340px,37vw,520px);
+ min-height:0; margin:0; background:#14112d;
+ border-bottom:1px solid #493368;
+}
+.supporters-hero .fx {
+ position:absolute; inset:0; overflow:hidden;
+}
+.supporters-hero .bg {
+ position:absolute; inset:0; width:100%; height:100%;
+ object-fit:fill; object-position:center;
+}
+.supporters-hero .shade {
+ position:absolute; inset:0;
+ background:linear-gradient(90deg,rgba(9,6,25,.89),rgba(9,6,25,.63) 38%,rgba(9,6,25,.12) 72%,rgba(9,6,25,.45));
+}
+.supporters-hero .char {
+ position:absolute; left:calc(50% - 50px); right:auto; bottom:0;
+ width:auto; height:100%; max-width:none; object-fit:contain;
+ filter:drop-shadow(0 10px 24px #0006);
+}
+.supporters-hero .avwrap {
+ position:absolute; top:52px; right:max(14px,calc((100% - 980px)/2 + 48px));
+ width:132px;
+}
+.supporters-hero .avatar {
+ display:block; width:132px; height:132px; border:3px solid #ad8bff;
+ border-radius:50%; object-fit:cover; box-shadow:0 0 12px #8f4bff50;
+}
+.supporters-hero .txt {
+ position:relative; width:100%; max-width:980px; margin:0 auto;
+ padding:25px 10px 16px;
+}
+.supporters-hero .eyebrow {
+ margin:0 0 8px; color:#e9dcff; font-size:12px;
+ font-weight:600; text-transform:uppercase; letter-spacing:.045em;
+}
+.supporters-hero h1 {
+ margin:0; color:white; font:700 clamp(34px,4.4vw,48px)/1.02 Poppins,"Segoe UI",Arial,sans-serif;
+ letter-spacing:-.045em; text-transform:none; text-shadow:0 2px 8px #0005;
+}
+.supporters-hero h1 span {display:block;color:#a675f5}
+.supporters-hero .lead {
+ margin:8px 0 0; max-width:390px; color:#ede7fa; font-size:14px; line-height:1.45;
+}
+@media(min-width:701px) and (max-width:1000px) {
+ .supporters-hero .txt {padding-left:20px}
+ .supporters-hero .char {left:48%}
+ .supporters-hero .avwrap {top:42px;right:18px;width:90px}
+ .supporters-hero .avatar {width:90px;height:90px}
+}
+@media(max-width:700px) {
+ .supporters-hero.hero2 {height:auto;min-height:320px}
+ .supporters-hero .bg {object-fit:cover}
+ .supporters-hero .char {left:auto;right:5%;height:135px;max-width:46%}
+ .supporters-hero .avwrap {top:12px;right:12px;width:52px}
+ .supporters-hero .avatar {width:52px;height:52px;border-width:2px}
+ .supporters-hero .txt {padding:20px 14px 125px}
+ .supporters-hero h1 {font-size:clamp(29px,7vw,39px)}
+ .supporters-hero .lead {max-width:75%;font-size:13px}
+}
