@@ -82,3 +82,18 @@ body > footer small { white-space: nowrap; font-size: 13px; }
   body > footer { flex-wrap: wrap; align-content: center; column-gap: 5px; row-gap: 2px; }
   body > footer .icons { flex-basis: 100%; margin: 0; gap: 12px; }
 }
+
+/* Match the Bio navigation typography on the game links. */
+.game-bar nav { gap: 4px; }
+.game-bar nav a {
+  font: 700 19px/1 GameBarlow, "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .045em; text-transform: uppercase;
+  padding: 10px 13px; border-radius: 7px;
+}
+.game-bar .game-bar-inner { min-height: 48px; }
+@media (max-width: 900px) {
+  .game-bar nav a { padding: 9px 10px; }
+}
+@media (max-width: 620px) {
+  .game-bar nav a { font-size: 16px; padding: 7px 8px; }
+}
