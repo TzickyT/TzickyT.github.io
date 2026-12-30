@@ -33,3 +33,11 @@ main{padding-top:28px}#rank-title,#recent-title{scroll-margin-top:80px}
 .platform-list .rank{color:var(--accent);font-weight:700}.platform-list .amount{margin-left:auto;text-align:right;font-size:13px;color:var(--muted)}
 .platform-list .empty{color:var(--muted);font-size:14px}
 @media(max-width:800px){.platform-rankings{grid-template-columns:1fr}}
+
+.platform-card.chatters{border-top-color:#bd89ff}
+.platform-label{display:block;color:var(--muted);font-size:11px}
+
+@media(min-width:1050px){.platform-rankings{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:801px) and (max-width:1049px){.platform-rankings{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(min-width:1050px){.platform-rankings{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -1,58 +1,10 @@
 [
-  {
-    "unit": "EUR",
-    "amount": 25,
-    "date": "2026-12-30T11:48:13.722307Z",
-    "platform": "Streamlabs",
-    "name": "Nova"
-  },
-  {
-    "unit": "bits",
-    "amount": 1200,
-    "date": "2026-12-30T09:48:13.727377Z",
-    "platform": "Twitch",
-    "name": "Echo"
-  },
-  {
-    "unit": "kicks",
-    "amount": 500,
-    "date": "2026-12-30T06:48:13.7276245Z",
-    "platform": "Kick",
-    "name": "Pixel"
-  },
-  {
-    "unit": "gifted_subs",
-    "amount": 5,
-    "date": "2026-12-30T05:48:13.7276882Z",
-    "platform": "Twitch",
-    "name": "Luna"
-  },
-  {
-    "name": "Echo",
-    "platform": "Twitch",
-    "unit": "chat_messages",
-    "amount": 1,
-    "date": "2026-12-30T12:40:09.9248868Z"
-  },
-  {
-    "name": "Nova",
-    "platform": "Twitch",
-    "unit": "chat_messages",
-    "amount": 1,
-    "date": "2026-12-30T12:40:09.9312600Z"
-  },
-  {
-    "name": "Echo",
-    "platform": "Twitch",
-    "unit": "chat_messages",
-    "amount": 1,
-    "date": "2026-12-30T12:40:09.9314139Z"
-  },
-  {
-    "name": "Pixel",
-    "platform": "Kick",
-    "unit": "chat_messages",
-    "amount": 1,
-    "date": "2026-12-30T12:40:09.9315068Z"
-  }
+ {"name":"Nova","platform":"Streamlabs","unit":"EUR","amount":25,"date":"2026-12-29T12:00:00Z"},
+ {"name":"Echo","platform":"Twitch","unit":"bits","amount":1200,"date":"2026-12-29T12:00:00Z"},
+ {"name":"Pixel","platform":"Kick","unit":"kicks","amount":500,"date":"2026-12-29T12:00:00Z"},
+ {"name":"Luna","platform":"Twitch","unit":"gifted_subs","amount":5,"date":"2026-12-29T12:00:00Z"},
+ {"name":"Pixel","platform":"Kick","unit":"subscriptions","amount":2,"date":"2026-12-29T12:00:00Z"},
+ {"name":"Echo","platform":"Twitch","unit":"chat_messages","amount":42,"date":"2026-12-29T12:00:00Z"},
+ {"name":"Pixel","platform":"Kick","unit":"chat_messages","amount":28,"date":"2026-12-29T12:00:00Z"},
+ {"name":"Nightbot","platform":"Twitch","unit":"chat_messages","amount":9999,"date":"2026-12-29T12:00:00Z"}
 ]
