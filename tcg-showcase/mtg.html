@@ -11,23 +11,25 @@ h1{margin:16px 0 8px}p{color:#d5cbee;line-height:1.6}.grid{display:grid;grid-tem
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0 34px}.info section{background:#160d2c;border:1px solid #3b2b63;border-radius:12px;padding:4px 18px}
 .bar{display:flex;align-items:center;gap:8px}.bar h2{margin:0 auto 0 0}.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:10px}.row>a{scroll-snap-align:start}@media(max-width:700px){.row{grid-auto-columns:85%}}
 input,textarea{width:100%;box-sizing:border-box;margin:5px 0;padding:9px;background:#160d2c;color:#fff;border:1px solid #4a3578;border-radius:8px}
-</style><link rel="stylesheet" href="tcg-cinematic.css"><link rel="stylesheet" href="magic-spotlight.css"><link rel="stylesheet" href="mobile-hero.css"><link rel="stylesheet" href="site-theme.css"><link rel="stylesheet" href="magic-decks.css"><link rel="stylesheet" href="magic-deck-view.css"><link rel="stylesheet" href="archive-layout.css?v=1"></head><body class="tcg magic"><header class="archive-header">
-  <div class="archive-inner">
-    <a class="archive-logo" href="../index.html#bio" aria-label="TzickyT home"><img src="../site-logo.webp" alt="TzickyT"></a>
+</style><link rel="stylesheet" href="tcg-cinematic.css"><link rel="stylesheet" href="magic-spotlight.css"><link rel="stylesheet" href="mobile-hero.css"><link rel="stylesheet" href="site-theme.css"><link rel="stylesheet" href="magic-decks.css"><link rel="stylesheet" href="magic-deck-view.css"><link rel="stylesheet" href="../site-chrome.css?v=1"></head><body class="tcg magic"><header class="top site-chrome-header">
+  <div class="in">
+    <img class="logo" src="../site-logo.webp" alt="TzickyT">
     <nav aria-label="Main">
-      <a href="../index.html#bio">Bio</a>
-      <a href="../index.html#games" aria-current="location">Games</a>
-      <a href="../index.html#setup">Setup</a>
-      <a href="../index.html#gallery">Gallery</a>
-      <a href="../index.html#promote">Promote</a>
-      <a href="../supporters.html">Supporters</a>
-      <a href="../index.html#blog">Blog</a>
-      <a href="../index.html#faq">FAQ</a>
-      <a href="../index.html#contact">Contact</a>
+      <ul>
+        <li><a href="../index.html#bio">Bio</a></li>
+        <li><a href="../index.html#games" aria-current="location">Games</a></li>
+        <li><a href="../index.html#setup">Setup</a></li>
+        <li><a href="../index.html#gallery">Gallery</a></li>
+        <li><a href="../index.html#promote">Promote</a></li>
+        <li><a href="../supporters.html">Supporters</a></li>
+        <li><a href="../index.html#blog">Blog</a></li>
+        <li><a href="../index.html#faq">FAQ</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
     </nav>
+
   </div>
-</header>
-<nav class="archive-switcher" aria-label="Card archive"><a href="onepiece.html">One Piece</a><a href="mtg.html" aria-current="page">Magic</a><a href="pokemon.html">Pokémon</a></nav><main id="app"></main><img id="peek" alt="">
+</header><main id="app"></main><img id="peek" alt="">
 <script src="magic-card-data.js"></script><script src="magic-deck-view.js"></script><script>
 /* To add a card list: paste your Moxfield text export between the ` ` of that deck (without the commander). */
 const D=[

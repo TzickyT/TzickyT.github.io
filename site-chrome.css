@@ -1,0 +1,69 @@
+@font-face {
+  font-family: ChromeBarlow;
+  src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.top.site-chrome-header {
+  position: sticky; top: 0; z-index: 10;
+  background: #151025f2; border-bottom: 1px solid #55417a;
+  backdrop-filter: blur(16px); box-shadow: 0 6px 24px #0003;
+}
+.site-chrome-header .in {
+  box-sizing: border-box;
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  max-width: 1440px; min-height: 68px; margin: 0 auto;
+  padding: 8px clamp(16px, 3vw, 42px); gap: 18px;
+}
+.site-chrome-header .logo {
+  display: block; height: 42px; width: auto; max-width: 145px; object-fit: contain;
+}
+.site-chrome-header nav { display: block; justify-self: end; }
+.site-chrome-header nav ul {
+  list-style: none; display: flex; align-items: center; gap: 4px; margin: 0; padding: 0;
+}
+.site-chrome-header nav li { margin: 0; padding: 0; border: 0; }
+.site-chrome-header nav a {
+  display: block; color: #d7c8ff; font: 700 19px/1 ChromeBarlow, "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .045em; text-transform: uppercase; padding: 10px 13px;
+  border-radius: 7px; text-decoration: none;
+}
+.site-chrome-header nav a:hover, .site-chrome-header nav a[aria-current] {
+  background: #382252; color: #fff; text-decoration: none;
+}
+.site-chrome-header nav a[aria-current] { box-shadow: inset 0 -2px #b798ff; }
+body:has(> .site-chrome-header) { padding-bottom: 52px; }
+body:has(> .site-chrome-header) > footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
+  box-sizing: border-box; height: calc(52px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 0; padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: #130d24; border-top: 1px solid #49336c; border-bottom: 0;
+  color: #d5c6ef; text-align: center; box-shadow: 0 -5px 24px #0004;
+  font-family: Poppins, "Segoe UI", Arial, sans-serif; font-size: 13px;
+}
+body:has(> .site-chrome-header) > footer .icons {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 10px 0 0;
+}
+body:has(> .site-chrome-header) > footer .icons a {
+  display: block; color: #d5c6ef; line-height: 0; text-decoration: none;
+}
+body:has(> .site-chrome-header) > footer .icons a:hover { color: #fff; }
+body:has(> .site-chrome-header) > footer .icons svg {
+  display: block; width: 16px; height: 16px; fill: currentColor;
+}
+body:has(> .site-chrome-header) > footer small { white-space: nowrap; }
+@media (max-width: 900px) {
+  .site-chrome-header .in { grid-template-columns: auto 1fr; gap: 8px; }
+  .site-chrome-header nav a { padding: 9px 10px; }
+}
+@media (max-width: 620px) {
+  .site-chrome-header .in { display: flex; flex-wrap: wrap; justify-content: center; padding: 5px 8px; gap: 2px; }
+  .site-chrome-header .logo { height: 30px; max-width: 110px; }
+  .site-chrome-header nav { width: 100%; overflow-x: auto; }
+  .site-chrome-header nav ul { justify-content: center; min-width: max-content; gap: 0; }
+  .site-chrome-header nav a { font-size: 16px; padding: 7px 8px; }
+  body:has(> .site-chrome-header) { padding-bottom: 70px; }
+  body:has(> .site-chrome-header) > footer { height: 70px; flex-wrap: wrap; align-content: center; column-gap: 5px; row-gap: 2px; }
+  body:has(> .site-chrome-header) > footer .icons { flex-basis: 100%; margin: 0; gap: 12px; }
+}
