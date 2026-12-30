@@ -1,0 +1,66 @@
+@font-face {
+  font-family: ArchiveSectionBarlow;
+  src: url("../fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+/* Align archive sections with the compact layout of the Games page. */
+body.tcg .showcase-content,
+body.tcg #app > .showcase-content {
+  box-sizing: border-box;
+  width: min(1040px, calc(100% - 44px));
+  max-width: 1040px;
+  margin: 36px auto 0;
+  padding: 0 0 12px;
+}
+body.tcg .showcase-content .section-heading {
+  display: flex; flex-direction: row; align-items: center;
+  gap: 16px; margin: 0 0 18px;
+}
+body.tcg .showcase-content .section-heading > div:first-child {
+  display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0;
+}
+body.tcg .showcase-content .section-kicker { display: none; }
+body.tcg .showcase-content .section-heading > div:first-child::after {
+  content: ""; height: 1px; min-width: 20px; flex: 1;
+  background: linear-gradient(90deg, #a778ff, #463365 70%, transparent);
+}
+body.tcg .showcase-content .section-heading h2 {
+  margin: 0; color: #fff; text-transform: uppercase;
+  font: 700 clamp(28px, 3.2vw, 42px)/1 ArchiveSectionBarlow, "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .035em;
+}
+body.tcg .showcase-content .section-heading > p,
+body.tcg .showcase-content .section-heading > .bar {
+  margin: 0; flex-shrink: 0;
+}
+body.tcg .showcase-content .info { gap: 16px; margin: 0; }
+body.tcg .showcase-content .info section,
+body.tcg .showcase-content .deck,
+body.tcg .showcase-content .c {
+  background-color: #1d1531; border: 1px solid #49366b;
+  border-radius: 14px; box-shadow: 0 6px 22px #0002;
+}
+body.tcg .showcase-content .info section {
+  padding: 20px; background: linear-gradient(145deg, #24183b, #19122c 80%);
+}
+body.tcg .showcase-content .info section::before {
+  width: 28px; height: 3px; background: #b58aff; margin-bottom: 12px;
+}
+body.tcg .showcase-content .info h3 { font-size: 19px; color: #fff; }
+body.tcg .showcase-content .archive-group h3 {
+  color: #fff; font: 700 24px/1.2 ArchiveSectionBarlow, "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .03em; text-transform: uppercase;
+}
+body.tcg .showcase-content .archive-group h3::after {
+  background: linear-gradient(90deg, #8660c3, #463365 70%, transparent);
+}
+@media (max-width: 700px) {
+  body.tcg .showcase-content, body.tcg #app > .showcase-content {
+    width: calc(100% - 32px); margin-top: 26px;
+  }
+  body.tcg .showcase-content .section-heading { flex-wrap: wrap; gap: 8px; }
+  body.tcg .showcase-content .section-heading > div:first-child { flex-basis: 100%; gap: 10px; }
+  body.tcg .showcase-content .info { grid-template-columns: 1fr; gap: 10px; }
+  body.tcg .showcase-content .info section { padding: 16px; }
+}
