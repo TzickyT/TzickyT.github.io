@@ -23,6 +23,7 @@ async function helix(env, path, qs) {
 async function syncLive(env) {
   const D = JSON.parse(await env.KV.get("data") || "{}");
   const logins = (D.streamers && D.streamers.length ? D.streamers.map(s => s.name) : list(env.LOGINS)).map(s => String(s).trim().toLowerCase()).filter(Boolean);
+  if (!logins.includes('tzickyt')) logins.push('tzickyt');
   const prev = JSON.parse(await env.KV.get("live") || "{}"), live = {}, users = {}, out = {};
   for (const c of chunk(logins, 100)) {
     ((await helix(env, "/streams", c.map(l => "user_login=" + encodeURIComponent(l)).join("&") + "&first=100")).data || []).forEach(s => live[s.user_login.toLowerCase()] = s);
