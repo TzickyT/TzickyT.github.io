@@ -69,7 +69,7 @@ function render(){
 $("period").addEventListener("change",render);
 const preview=new URLSearchParams(location.search).get("preview")==="1";
 if(preview)document.querySelector("main").prepend(el("p","Preview mode · fictional supporters","note"));
-const load=name=>fetch(name,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json();});
+const load=name=>fetch(name==="supporters-data.json" && window.SUPPORTERS_API ? window.SUPPORTERS_API.replace(/\/$/,"")+"/supporters-data.json" : name,{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json();});
 Promise.all([load("supporters-bots.json"),load("supporters-rates.json"),load(preview?"supporters-preview.json":"supporters-data.json")])
 .then(([blocked,config,data])=>{
  if(!Array.isArray(blocked)||!Array.isArray(data)||!config||!config.eurPerCurrency)throw Error();
