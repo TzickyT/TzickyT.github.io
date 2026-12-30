@@ -1035,7 +1035,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
       illustration.className='spotlight-illustration';illustration.alt='';
       illustration.src='media/promote/'+art+'.png';banner.appendChild(illustration);
     }
-    var avatar=mk('button','spotlight-avatar spotlight-profile-trigger'),pic=mk('div','spotlight-avatar-pic',s.name.charAt(0).toUpperCase());avatar.type='button';avatar.setAttribute('aria-label','View '+s.name+' profile');avatar.onclick=function(){openCreator(s,avatar);};
+    var avatar=mk('a','spotlight-avatar'),pic=mk('div','spotlight-avatar-pic',s.name.charAt(0).toUpperCase());avatar.href='https://www.twitch.tv/'+encodeURIComponent(s.name);avatar.target='_blank';avatar.rel='noopener noreferrer';avatar.setAttribute('aria-label','Visit '+s.name+' on Twitch');
     avatar.appendChild(pic);
     if(s.avatarLocal||s.avatar){
       var photo=document.createElement('img'),fallback=false;
@@ -1212,7 +1212,7 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
     document.getElementById('fol').textContent=pages[h].fol;
     document.querySelector('.hero2').hidden=(h==='chatvoice'||h==='admin');
     var avatarLink=document.getElementById('bio-twitch-avatar');
-    if(h==='bio')avatarLink.setAttribute('href','https://www.twitch.tv/tzickyt');else avatarLink.removeAttribute('href');
+    if(h!=='promote')avatarLink.setAttribute('href','https://www.twitch.tv/tzickyt');else avatarLink.removeAttribute('href');
     document.title=h.charAt(0).toUpperCase()+h.slice(1)+' | TzickyT';
     window.scrollTo(0,0);
   }
