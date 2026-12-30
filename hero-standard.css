@@ -67,3 +67,10 @@ body .hero2 .stat span {display:block;color:#d7cbe9;font-size:9px;line-height:1.
  body .hero2 .stats {flex-wrap:wrap;gap:3px}
  body .hero2 .stat {padding:2px 5px}
 }
+/* The Bio header sets the minimum height at each screen size. */
+@media(max-width:700px) {
+ body .hero2 {height:auto;min-height:454px}
+}
+@media(max-width:500px) {
+ body .hero2 {min-height:484px}
+}
