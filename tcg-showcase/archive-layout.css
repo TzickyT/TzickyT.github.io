@@ -1,0 +1,84 @@
+@font-face {
+  font-family: ArchiveBarlow;
+  src: url("../fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: ArchivePoppins;
+  src: url("../fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+body.tcg .archive-header {
+  position: sticky; top: 0; z-index: 20;
+  background: #151025f2; border-bottom: 1px solid #55417a;
+  backdrop-filter: blur(16px); box-shadow: 0 6px 24px #0003;
+}
+.archive-header .archive-inner {
+  box-sizing: border-box; max-width: 1440px; min-height: 68px;
+  margin: 0 auto; padding: 8px clamp(16px, 3vw, 42px);
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.archive-header .archive-logo img { display: block; height: 42px; width: auto; max-width: 145px; object-fit: contain; }
+.archive-header nav { display: flex; align-items: center; gap: 4px; }
+.archive-header nav a {
+  display: block; color: #d7c8ff; font: 700 19px/1 ArchiveBarlow, "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .045em; text-transform: uppercase; padding: 10px 13px;
+  border-radius: 7px; text-decoration: none; white-space: nowrap;
+}
+.archive-header nav a:hover, .archive-header nav a[aria-current] { background: #382252; color: white; }
+.archive-header nav a[aria-current] { box-shadow: inset 0 -2px #b798ff; }
+body.tcg .archive-switcher {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 8px 16px; background: #1b1430; border-bottom: 1px solid #49356b;
+}
+.archive-switcher a { padding: 5px 12px; border-radius: 6px; color: #d9ccff; font-size: 13px; text-decoration: none; }
+.archive-switcher a:hover, .archive-switcher a[aria-current] { background: #382252; color: white; }
+body.tcg .showcase-hero {
+  min-height: 360px; height: auto;
+  padding: 25px max(20px, calc((100% - 960px) / 2));
+  border-bottom: 1px solid #493368;
+}
+body.tcg .showcase-hero .hero-content { width: min(460px, 52%); }
+body.tcg .showcase-hero h1 {
+  font: 700 clamp(34px, 4.4vw, 48px)/1.02 ArchivePoppins, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.045em; text-transform: none; margin: 8px 0;
+}
+body.tcg .showcase-hero h1 span { color: #a675f5; }
+body.tcg .showcase-hero .eyebrow { font-size: 11px; letter-spacing: .045em; color: #e9dcff; }
+body.tcg .showcase-hero .eyebrow::before { display: none; }
+body.tcg .showcase-hero p { font-size: 14px; line-height: 1.45; max-width: 390px; margin: 8px 0 12px; color: #ede7fa; }
+body.tcg .showcase-hero .action { min-height: 36px; padding: 8px 12px; border-radius: 8px; font-size: 13px; }
+body.tcg .showcase-hero .hero-scene { background-color: #14112d; }
+body.tcg .showcase-content { max-width: 1080px; padding: 32px 20px; }
+body.tcg .section-heading h2, body.tcg .showcase-content h2 { font-size: 26px; letter-spacing: -.025em; }
+body.tcg { padding-bottom: 52px; }
+body.tcg > footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 19;
+  box-sizing: border-box; height: calc(52px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 0; padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: #130d24; border-top: 1px solid #49336c; color: #d5c6ef;
+  box-shadow: 0 -5px 24px #0004; text-align: center;
+}
+body.tcg > footer .icons { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 10px 0 0; }
+body.tcg > footer .icons a { display: block; color: #d5c6ef; line-height: 0; }
+body.tcg > footer .icons a:hover { color: white; }
+body.tcg > footer .icons svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+body.tcg > footer small { white-space: nowrap; font-size: 13px; }
+@media (max-width: 900px) {
+  .archive-header nav a { padding: 9px 10px; }
+}
+@media (max-width: 700px) {
+  .archive-header .archive-inner { flex-wrap: wrap; justify-content: center; padding: 5px 8px; gap: 2px; }
+  .archive-header .archive-logo img { height: 30px; max-width: 110px; }
+  .archive-header nav { width: 100%; justify-content: center; flex-wrap: wrap; gap: 0; }
+  .archive-header nav a { font-size: 16px; padding: 7px 8px; }
+  body.tcg .showcase-hero { min-height: 454px; padding: 100px 16px 75px; }
+  body.tcg .showcase-hero .hero-content { width: 100%; }
+  body.tcg .showcase-hero h1 { font-size: clamp(29px, 7vw, 39px); }
+  body.tcg { padding-bottom: 70px; }
+  body.tcg > footer { height: 70px; flex-wrap: wrap; align-content: center; column-gap: 5px; row-gap: 2px; }
+  body.tcg > footer .icons { flex-basis: 100%; margin: 0; gap: 12px; }
+}

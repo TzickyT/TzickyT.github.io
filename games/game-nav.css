@@ -26,3 +26,59 @@ body>footer{
 }
 body>footer a{color:#d5c6ef}
 body>footer a:hover{color:#fff}
+
+@font-face {
+  font-family: GameBarlow;
+  src: url("../fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+.game-site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: #151025f2; border-bottom: 1px solid #55417a;
+  backdrop-filter: blur(16px); box-shadow: 0 6px 24px #0003;
+}
+.game-site-inner {
+  box-sizing: border-box;
+  max-width: 1440px; min-height: 68px; margin: 0 auto;
+  padding: 8px clamp(16px, 3vw, 42px);
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.game-site-logo img { display: block; height: 42px; width: auto; max-width: 145px; object-fit: contain; }
+.game-site-header nav { display: flex; align-items: center; gap: 4px; }
+.game-site-header nav a {
+  display: block; color: #d7c8ff; font: 700 19px/1 GameBarlow, "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .045em; text-transform: uppercase; padding: 10px 13px;
+  border-radius: 7px; text-decoration: none;
+}
+.game-site-header nav a:hover, .game-site-header nav a[aria-current] { background: #382252; color: white; }
+.game-site-header nav a[aria-current] { box-shadow: inset 0 -2px #b798ff; }
+.game-bar .game-bar-inner { min-height: 38px; justify-content: flex-end; }
+:root { --footer-height: 52px; }
+body { padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom, 0px)); }
+body > footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
+  box-sizing: border-box;
+  height: calc(var(--footer-height) + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 0; padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: #130d24; border-top: 1px solid #49336c; border-bottom: 0;
+  color: #d5c6ef; text-align: center; box-shadow: 0 -5px 24px #0004;
+}
+body > footer .icons { display: flex; align-items: center; justify-content: center; margin: 0 10px 0 0; gap: 12px; }
+body > footer .icons a { display: block; color: #d5c6ef; line-height: 0; }
+body > footer .icons a:hover { color: white; }
+body > footer .icons svg { display: block; width: 16px; height: 16px; fill: currentColor; }
+body > footer small { white-space: nowrap; font-size: 13px; }
+@media (max-width: 900px) {
+  .game-site-header nav a { padding: 9px 10px; }
+}
+@media (max-width: 620px) {
+  .game-site-inner { flex-wrap: wrap; justify-content: center; padding: 5px 8px; gap: 2px; }
+  .game-site-logo img { height: 30px; max-width: 110px; }
+  .game-site-header nav { width: 100%; justify-content: center; flex-wrap: wrap; gap: 0; }
+  .game-site-header nav a { font-size: 16px; padding: 7px 8px; }
+  :root { --footer-height: 70px; }
+  body > footer { flex-wrap: wrap; align-content: center; column-gap: 5px; row-gap: 2px; }
+  body > footer .icons { flex-basis: 100%; margin: 0; gap: 12px; }
+}
