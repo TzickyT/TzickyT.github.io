@@ -1,0 +1,27 @@
+.tcg .magic-decks .row {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 44px) / 3);
+  gap: 22px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0 0 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #7653a7 #1b1430;
+}
+.tcg .magic-decks .row .deck {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (max-width: 760px) {
+  .tcg .magic-decks .row { grid-auto-columns: calc((100% - 14px) / 2); gap: 14px; }
+}
+@media (max-width: 520px) {
+  .tcg .magic-decks .row { grid-auto-columns: 85%; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcg .magic-decks .row { scroll-behavior: auto; }
+}

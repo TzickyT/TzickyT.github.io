@@ -20,7 +20,7 @@
   }
   function schedule() {
     clearInterval(timer);
-    if(hero&&!document.hidden&&!motion.matches) timer=setInterval(()=>select((index+1)%cards.length),150000);
+    if(hero&&!document.hidden&&!motion.matches) timer=setInterval(()=>select((index+1)%cards.length),60000);
   }
   function mount() {
     const next=app.querySelector('.magic-spotlight');
