@@ -212,3 +212,35 @@ body:has(#p-promote.on) main{padding-top:0}
 
 /* No sideways scrollbar from the full-width header */
 html{overflow-x:clip}
+
+/* Use the same branded buttons as the main hero. */
+#p-promote .spotlight-primary {
+ display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+}
+#p-promote .spotlight-platform {
+ display:block; flex:0 0 121px; min-width:0;
+ border:1px solid rgba(255,255,255,.22); border-radius:8px;
+ overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.24);
+ transition:transform .18s ease, box-shadow .18s ease;
+}
+#p-promote .spotlight-platform img {
+ display:block; width:100%; height:auto; border-radius:inherit;
+}
+#p-promote .spotlight-platform:focus-visible {
+ outline:2px solid white; outline-offset:3px;
+}
+@media(hover:hover) {
+ #p-promote .spotlight-platform:hover {transform:translateY(-2px);box-shadow:0 5px 12px rgba(0,0,0,.35)}
+}
+@media(max-width:700px) {
+ #p-promote .spotlight-primary {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+ }
+ #p-promote .spotlight-platform {
+  display:flex; align-items:center; justify-content:center;
+  min-height:44px; border-radius:9px;
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ #p-promote .spotlight-platform {transition:none}
+}

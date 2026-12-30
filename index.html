@@ -1059,13 +1059,8 @@ var GAMES=[{"t": "NTE: Neverness to everness", "steam": "4508340", "ns": true, "
       var img=document.createElement('img');img.src='media/promote/'+file+'.webp';img.alt=label;a.appendChild(img);primary.appendChild(a);
     };
     addPrimary('Twitch','https://www.twitch.tv/'+encodeURIComponent(s.name),'twitch');
-    addPrimary('Kick',s.kick,'kick');addPrimary('YouTube',s.yt,'youtube');
-    links.appendChild(primary);
-    var extra=mk('div','spotlight-secondary');
-    var additional=profileLinks(s).filter(function(x){return ['Twitch','Kick','YouTube'].indexOf(x[0])<0;});
-    additional.push(['Stats','https://twitchtracker.com/'+encodeURIComponent(s.name)]);
-    additional.forEach(function(x){var a=mk('a','spotlight-small-link',x[0]);a.href=x[1];a.target='_blank';a.rel='noopener';extra.appendChild(a);});
-    links.appendChild(extra);banner.appendChild(links);
+    addPrimary('YouTube',s.yt,'youtube');addPrimary('Kick',s.kick,'kick');addPrimary('Discord',s.discord,'discord');
+    links.appendChild(primary);banner.appendChild(links);
     target.appendChild(banner);
   }
   function pick(){
