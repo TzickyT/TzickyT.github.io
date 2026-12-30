@@ -147,3 +147,25 @@ main{padding-top:28px}#rank-title,#recent-title{scroll-margin-top:80px}
 @media (min-width: 861px) and (max-width: 900px) {
   .site-top nav a { padding: 9px 10px; }
 }
+
+/* Match the main site's fixed footer. */
+:root { --footer-height: 52px; }
+body { padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom, 0px)); }
+body > footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9;
+  height: calc(var(--footer-height) + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 0; padding: 6px 16px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: #130d24; border-top: 1px solid #49336c; border-bottom: 0;
+  color: #d5c6ef; text-align: center; box-shadow: 0 -5px 24px #0004;
+}
+body > footer .icons { display: flex; align-items: center; justify-content: center; margin: 0 10px 0 0; gap: 12px; }
+body > footer .icons a { display: block; color: #d5c6ef; line-height: 0; }
+body > footer .icons a:hover { color: white; }
+body > footer .icons svg { width: 16px; height: 16px; display: block; fill: currentColor; }
+body > footer small { white-space: nowrap; }
+@media (max-width: 620px) {
+  :root { --footer-height: 70px; }
+  body > footer { flex-wrap: wrap; align-content: center; column-gap: 5px; row-gap: 2px; }
+  body > footer .icons { flex-basis: 100%; margin: 0; gap: 12px; }
+}
