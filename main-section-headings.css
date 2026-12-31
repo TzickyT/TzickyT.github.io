@@ -58,3 +58,27 @@ section[aria-labelledby="rank-title"] .toolbar label { order: 2; }
   section[aria-labelledby="rank-title"] .toolbar, #recent-title { gap: 10px; }
   section[aria-labelledby="rank-title"] .toolbar { flex-wrap: wrap; }
 }
+
+
+
+/* Gallery alignment and spacing, matching the Games content width. */
+#p-gallery .wrap.wide { max-width: 1040px; }
+#p-gallery .strip,
+#p-gallery .mosaic:not(.auto) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+main > .page#p-gallery:not(#p-chatvoice):not(#p-clipfinder) .sech {
+  margin: 36px 0 16px;
+}
+main > .page#p-gallery:not(#p-chatvoice):not(#p-clipfinder) .sech:first-child {
+  margin-top: 0;
+}
+#p-gallery .sech + :is(.strip,.mosaic) { margin-top: 0; }
+#p-gallery .dabtn { margin-top: 24px; }
+@media (max-width: 700px) {
+  main > .page#p-gallery:not(#p-chatvoice):not(#p-clipfinder) .sech {
+    margin-bottom: 12px;
+  }
+}
