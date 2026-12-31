@@ -11,7 +11,7 @@ h1{margin:16px 0 8px}p{color:#d5cbee;line-height:1.6}.grid{display:grid;grid-tem
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0 34px}.info section{background:#160d2c;border:1px solid #3b2b63;border-radius:12px;padding:4px 18px}
 .bar{display:flex;align-items:center;gap:8px}.bar h2{margin:0 auto 0 0}.row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding-bottom:10px}.row>a{scroll-snap-align:start}@media(max-width:700px){.row{grid-auto-columns:85%}}
 input,textarea{width:100%;box-sizing:border-box;margin:5px 0;padding:9px;background:#160d2c;color:#fff;border:1px solid #4a3578;border-radius:8px}
-</style><link rel="stylesheet" href="tcg-cinematic.css"><link rel="stylesheet" href="magic-spotlight.css"><link rel="stylesheet" href="mobile-hero.css"><link rel="stylesheet" href="site-theme.css"><link rel="stylesheet" href="magic-decks.css"><link rel="stylesheet" href="magic-deck-view.css"><link rel="stylesheet" href="../site-chrome.css?v=1"><link rel="stylesheet" href="archive-hero.css?v=1"><link rel="stylesheet" href="archive-sections.css?v=1"><link rel="stylesheet" href="magic-featured-scroll.css?v=1"></head><body class="tcg magic"><header class="top site-chrome-header">
+</style><link rel="stylesheet" href="tcg-cinematic.css"><link rel="stylesheet" href="magic-spotlight.css"><link rel="stylesheet" href="mobile-hero.css"><link rel="stylesheet" href="site-theme.css"><link rel="stylesheet" href="magic-decks.css"><link rel="stylesheet" href="magic-deck-view.css"><link rel="stylesheet" href="../site-chrome.css?v=1"><link rel="stylesheet" href="archive-hero.css?v=1"><link rel="stylesheet" href="archive-sections.css?v=1"><link rel="stylesheet" href="magic-featured-scroll.css?v=2"></head><body class="tcg magic"><header class="top site-chrome-header">
   <div class="in">
     <a class="logo-home" href="../index.html#bio" aria-label="TzickyT Bio" style="justify-self:start;width:max-content;display:block"><img class="logo" src="../site-logo.webp" alt="TzickyT"></a>
     <nav aria-label="Card Archive"><ul><li><a href="../index.html#games">Card Archive</a></li><li><a href="onepiece.html">One Piece</a></li><li><a href="mtg.html" aria-current="page">Magic</a></li><li><a href="pokemon.html">Pokémon</a></li></ul></nav>
@@ -1095,35 +1095,29 @@ async function show(){
   if(id==='add'){addPage();return;}
   if(!d){
     
-    app.innerHTML='<header class="showcase-hero magic-spotlight"><div class="hero-scene" aria-hidden="true"><div class="spotlight-layers"></div></div><div class="hero-content"><span class="eyebrow">TzickyT / Card Archive · 02</span><h1>Magic<span>The Gathering</span></h1><p>Gather your spells, discover legendary commanders and explore my personal deck archive.</p><div class="hero-actions"><a class="action" id="see" href="#">Explore my decks →</a><a class="action secondary" id="guide" href="#field-guide">Game guide</a></div></div><a class="spotlight-credit" href="https://scryfall.com/card/dmr/441" target="_blank" rel="noopener">Sylvan Library · Art by Mark Poole</a></header><section class="showcase-content" id="field-guide"><div class="section-heading"><div><span class="section-kicker">01 / Field guide</span><h2>Game overview</h2></div></div><div class="info"><section><h3>The game</h3><p>Created by Richard Garfield and published by Wizards of the Coast. You play a Planeswalker, a powerful mage who battles with a deck of spells.</p><a class="overview-link" href="https://magic.wizards.com/en" target="_blank" rel="noopener">Official Magic website ↗</a></section><section><h3>Five colours</h3><p>Mana powers your spells. White focuses on order and protection, blue on knowledge and control, black on ambition and sacrifice, red on speed and passion, and green on growth and nature. Decks can combine colours.</p></section><section><h3>Commander</h3><p>I mostly play Commander. Each player brings a 100-card deck including a legendary commander and starts at 40 life. A typical pod has four players, and I love the social side of playing together.</p></section></div></section><section class="showcase-content magic-decks"><div class="section-heading" id="decks"><div><span class="section-kicker">02 / Personal archive</span><h2>Featured decks</h2></div><div class="bar"><span id="deck-page" aria-live="polite"></span><button class="btn" id="prev" aria-label="Previous decks">‹</button><button class="btn" id="next" aria-label="Next decks">›</button></div></div><div class="row" id="row">'+daily().slice(0,6).map(x=>'<a class="deck" href="#'+x[0]+'"><img src="'+deckThumbnail(x)+'" data-commander-media="'+commanderMedia(x[2])+'" alt="'+esc(x[2])+'"><div><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small><br>'+pips(x[2])+'</div></a>').join('')+'</div></section>';
+    app.innerHTML='<header class="showcase-hero magic-spotlight"><div class="hero-scene" aria-hidden="true"><div class="spotlight-layers"></div></div><div class="hero-content"><span class="eyebrow">TzickyT / Card Archive · 02</span><h1>Magic<span>The Gathering</span></h1><p>Gather your spells, discover legendary commanders and explore my personal deck archive.</p><div class="hero-actions"><a class="action" id="see" href="#">Explore my decks →</a><a class="action secondary" id="guide" href="#field-guide">Game guide</a></div></div><a class="spotlight-credit" href="https://scryfall.com/card/dmr/441" target="_blank" rel="noopener">Sylvan Library · Art by Mark Poole</a></header><section class="showcase-content" id="field-guide"><div class="section-heading"><div><span class="section-kicker">01 / Field guide</span><h2>Game overview</h2></div></div><div class="info"><section><h3>The game</h3><p>Created by Richard Garfield and published by Wizards of the Coast. You play a Planeswalker, a powerful mage who battles with a deck of spells.</p><a class="overview-link" href="https://magic.wizards.com/en" target="_blank" rel="noopener">Official Magic website ↗</a></section><section><h3>Five colours</h3><p>Mana powers your spells. White focuses on order and protection, blue on knowledge and control, black on ambition and sacrifice, red on speed and passion, and green on growth and nature. Decks can combine colours.</p></section><section><h3>Commander</h3><p>I mostly play Commander. Each player brings a 100-card deck including a legendary commander and starts at 40 life. A typical pod has four players, and I love the social side of playing together.</p></section></div></section><section class="showcase-content magic-decks"><div class="section-heading" id="decks"><div><span class="section-kicker">02 / Personal archive</span><h2>Featured decks</h2></div><div class="bar"><span id="deck-page" aria-live="polite"></span><button class="btn" id="prev" aria-label="Previous decks">‹</button><button class="btn" id="next" aria-label="Next decks">›</button></div></div><div class="row" id="row">'+daily().map(x=>'<a class="deck" href="#'+x[0]+'"><img src="'+deckThumbnail(x)+'" data-commander-media="'+commanderMedia(x[2])+'" alt="'+esc(x[2])+'"><div><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small><br>'+pips(x[2])+'</div></a>').join('')+'</div></section>';
     const row=document.getElementById('row'),items=[...row.querySelectorAll('.deck')];
     const prev=document.getElementById('prev'),next=document.getElementById('next');
     const pageLabel=document.getElementById('deck-page');
-    function deckMetrics(){
-      const gap=parseFloat(getComputedStyle(row).columnGap)||0;
-      const stride=(items[0]?.getBoundingClientRect().width||row.clientWidth)+gap;
-      const visible=Math.max(1,Math.floor((row.clientWidth+gap+1)/stride));
-      const maxStart=Math.max(0,items.length-visible);
-      const start=Math.min(maxStart,Math.max(0,Math.round(row.scrollLeft/stride)));
-      return {stride,visible,maxStart,start};
+    const mobileDecks=window.matchMedia('(max-width: 700px)');
+    let size=mobileDecks.matches?3:6;
+    let page=0;
+    function showDeckPage(){
+      const total=Math.max(1,Math.ceil(items.length/size));
+      page=Math.max(0,Math.min(page,total-1));
+      items.forEach((el,i)=>{el.hidden=Math.floor(i/size)!==page;});
+      prev.disabled=page===0;next.disabled=page===total-1;
+      pageLabel.textContent='Page '+(page+1)+' / '+total;
     }
-    function updateDeckControls(){
-      const {visible,maxStart,start}=deckMetrics();
-      prev.disabled=start===0;
-      next.disabled=start>=maxStart;
-      const total=Math.max(1,Math.ceil(items.length/visible));
-      pageLabel.textContent='Page '+Math.min(total,Math.floor(start/visible)+1)+' / '+total;
-    }
-    function scrollDecks(direction){
-      const {stride,visible,maxStart,start}=deckMetrics();
-      const target=Math.max(0,Math.min(maxStart,start+direction*visible));
-      row.scrollTo({left:target*stride,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-    }
-    prev.onclick=()=>scrollDecks(-1);
-    next.onclick=()=>scrollDecks(1);
-    row.addEventListener('scroll',updateDeckControls,{passive:true});
-    window.addEventListener('resize',updateDeckControls);
-    updateDeckControls();
+    prev.onclick=()=>{page--;showDeckPage();};
+    next.onclick=()=>{page++;showDeckPage();};
+    mobileDecks.addEventListener('change',()=>{
+      const first=page*size;
+      size=mobileDecks.matches?3:6;
+      page=Math.floor(first/size);
+      showDeckPage();
+    });
+    showDeckPage();
     document.getElementById('see').onclick=e=>{e.preventDefault();document.getElementById('decks').scrollIntoView({behavior:'smooth'});};
     document.getElementById('guide').onclick=e=>{e.preventDefault();document.getElementById('field-guide').scrollIntoView({behavior:'smooth'});};
     return;
