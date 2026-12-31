@@ -2,6 +2,7 @@
 // - every 5 min: live status + Twitch profile (avatar, bio, partner) for LOGINS  -> KV "live"
 // - every 3 h:   Steam info for STEAM_IDS (8 games per run, rotating)            -> KV "steam"
 // Secrets: TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET, ADMIN_KEY. Binding: KV. Vars: LOGINS, STEAM_IDS (comma lists)
+import clipWorker from "./clip-worker.js";
 let tok = { v: null, exp: 0 };
 const list = v => String(v || "").split(",").map(s => s.trim()).filter(Boolean);
 const chunk = (a, n) => { const o = []; for (let i = 0; i < a.length; i += n) o.push(a.slice(i, i + n)); return o; };
@@ -95,6 +96,7 @@ export default {
   async scheduled(ev, env, ctx) { ctx.waitUntil(ev.cron.startsWith("*/5") ? syncLive(env) : syncSteam(env)); },
   async fetch(req, env) {
     const u = new URL(req.url), p = u.pathname;
+    if (p === "/clips") return clipWorker.fetch(req, env);
     const cors = { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*", "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" };
     const out = (b, s = 200, cache = "public, max-age=60") => new Response(b, { status: s, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": cache } });
     const err = (m, s) => out(JSON.stringify({ error: m }), s, "no-store");
