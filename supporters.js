@@ -34,7 +34,7 @@ function ranked(list,score){
   if(!map.has(key))map.set(key,{name:e.name,amount:0});
   map.get(key).amount+=n;
  }
- return [...map.values()].sort((a,b)=>b.amount-a.amount||a.name.localeCompare(b.name)).slice(0,3);
+ return [...map.values()].sort((a,b)=>b.amount-a.amount||a.name.localeCompare(b.name)).slice(0,10);
 }
 function card(title,description,list,score,format,cls){
  const a=el("article",undefined,"platform-card "+cls);
