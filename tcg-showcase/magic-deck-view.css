@@ -136,3 +136,75 @@
   .deck-card-group .deck-card-grid{grid-template-columns:repeat(var(--phone-columns),minmax(0,1fr));gap:5px}
   .deck-group-list.is-list .deck-card-grid{grid-template-columns:1fr}
 }
+
+
+/* Shared alignment for Magic deck pages */
+@font-face {
+  font-family: MagicDeckPoppins;
+  src: url("../fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: MagicDeckPoppins;
+  src: url("../fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: MagicDeckPoppins;
+  src: url("../fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+body.tcg .deck-showcase {
+  padding: 0;
+  align-items: flex-start;
+}
+body.tcg .deck-showcase-text {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  column-gap: 12px;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 25px 10px 16px;
+  font-family: MagicDeckPoppins, "Segoe UI", Arial, sans-serif;
+}
+body.tcg .deck-showcase-text .section-kicker {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0 0 8px;
+}
+body.tcg .deck-showcase-text .deck-back {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+body.tcg .deck-showcase-text h1,
+body.tcg .deck-showcase-text p,
+body.tcg .deck-showcase-text .deck-meta {
+  grid-column: 1 / -1;
+}
+body.tcg .deck-showcase-text h1 {
+  max-width: 590px;
+  margin: 0;
+  font: 700 clamp(34px, 4.4vw, 48px)/1.02 MagicDeckPoppins, "Segoe UI", Arial, sans-serif;
+  letter-spacing: -.045em;
+}
+body.tcg .deck-showcase-text p {
+  max-width: 390px;
+  margin: 8px 0 9px;
+  font: 400 14px/1.45 MagicDeckPoppins, "Segoe UI", Arial, sans-serif;
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  body.tcg .deck-showcase-text { padding-left: 20px; padding-right: 20px; }
+}
+@media (max-width: 700px) {
+  body.tcg .deck-showcase-text { padding: 20px 14px; }
+  body.tcg .deck-showcase-text h1 { font-size: clamp(29px, 7vw, 39px); }
+  body.tcg .deck-showcase-text p { font-size: 13px; }
+}

@@ -5,7 +5,7 @@
     if (prepared.has(link)) return;
     const img = link.querySelector('img[data-commander-media]');
     const media = img?.dataset.commanderMedia;
-    if (!media || !/^[a-z-]+$/.test(media)) return;
+    if (!media || !/^[a-z0-9_-]+$/.test(media)) return;
     prepared.add(link);
     const frame = document.createElement('span');
     frame.className = 'commander-hover-frame';

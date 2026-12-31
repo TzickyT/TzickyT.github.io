@@ -33,7 +33,7 @@
     const count=cards.reduce((sum,c)=>sum+c.q,0)+(cards.some(c=>key(c.n)===key(deck[2]))?0:1);
     meta.append(el('span','',count+' cards'),el('span','','Commander'));
     const external=el('a','deck-external','View on Moxfield ↗');
-    external.href='https://moxfield.com/decks/'+encodeURIComponent(deck[0]);
+    external.href=deck[6]?.moxfield||('https://moxfield.com/decks/'+encodeURIComponent(deck[0]));
     external.target='_blank';external.rel='noopener';meta.appendChild(external);
     intro.appendChild(meta);banner.appendChild(intro);view.appendChild(banner);
     const section=el('section','deck-gallery');
