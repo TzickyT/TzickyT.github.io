@@ -65,6 +65,32 @@ async function sign(env, m) {
   const s = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(m));
   return btoa(String.fromCharCode(...new Uint8Array(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
+// One object per IP serializes attempts across Worker instances.
+// The stored day is UTC, and successful logins do not erase earlier failures.
+export class AdminLoginLimit {
+  constructor(ctx) { this.storage = ctx.storage; }
+  async fetch(req) {
+    if (req.method !== "POST") return new Response(null, { status: 405 });
+    const { valid } = await req.json();
+    const now = Date.now(), day = new Date(now).toISOString().slice(0, 10);
+    const reset = Date.parse(day + "T00:00:00Z") + 86400000;
+    const result = await this.storage.transaction(async tx => {
+      const saved = await tx.get("attempts");
+      const count = saved && saved.day === day ? saved.count : 0;
+      if (count >= 2) return { locked: true, remaining: 0 };
+      if (valid === true) return { locked: false, remaining: 2 - count };
+      await tx.put("attempts", { day, count: count + 1, reset });
+      return { locked: count + 1 >= 2, remaining: 1 - count };
+    });
+    await this.storage.setAlarm(reset + 60000);
+    return Response.json({ ...result, reset });
+  }
+  async alarm() {
+    const saved = await this.storage.get("attempts");
+    if (saved && saved.reset <= Date.now()) await this.storage.deleteAll();
+    else if (saved) await this.storage.setAlarm(saved.reset + 60000);
+  }
+}
 export default {
   async scheduled(ev, env, ctx) { ctx.waitUntil(ev.cron.startsWith("*/5") ? syncLive(env) : syncSteam(env)); },
   async fetch(req, env) {
@@ -83,18 +109,32 @@ export default {
       return err("not found", 404);
     }
     if (!env.ADMIN_KEY) return err("Admin is not set up (add the ADMIN_KEY secret).", 500);
-    if (req.method === "POST" && p === "/login") { // the password is your ADMIN_KEY secret
-      const kI = "fail:" + (req.headers.get("CF-Connecting-IP") || "x"), kA = "fail:all";
-      const cI = Number(await env.KV.get(kI) || 0), cA = Number(await env.KV.get(kA) || 0);
-      if (cI >= 5 || cA >= 40) return err("Too many wrong tries. Wait 15 minutes.", 429);
+    if (req.method === "POST" && p === "/login") {
+      const ip = req.headers.get("CF-Connecting-IP");
+      if (!ip || !env.ADMIN_LOGIN_LIMIT) return err("Admin login is temporarily unavailable.", 503);
       const j = await req.json().catch(() => ({}));
-      if (!eq(await sign(env, "p" + j.password), await sign(env, "p" + env.ADMIN_KEY))) {
-        await env.KV.put(kI, String(cI + 1), { expirationTtl: 900 }); await env.KV.put(kA, String(cA + 1), { expirationTtl: 900 });
-        return err("Wrong password", 401);
+      const valid = typeof j?.password === "string" && j.password.length <= 1024 &&
+        eq(await sign(env, "p" + j.password), await sign(env, "p" + env.ADMIN_KEY));
+      try {
+        // Derive an opaque object name so raw IP addresses are not stored.
+        const id = env.ADMIN_LOGIN_LIMIT.idFromName(await sign(env, "login-ip:" + ip));
+        const response = await env.ADMIN_LOGIN_LIMIT.get(id).fetch("https://admin-limit.internal/check", {
+          method: "POST", body: JSON.stringify({ valid })
+        });
+        if (!response.ok) return err("Admin login is temporarily unavailable.", 503);
+        const limit = await response.json();
+        if (limit.locked) {
+          const retry = Math.max(1, Math.ceil((limit.reset - Date.now()) / 1000));
+          return new Response(JSON.stringify({ error: "Two incorrect attempts reached. Try again after midnight UTC." }), {
+            status: 429, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": String(retry) }
+          });
+        }
+        if (!valid) return err("Wrong password. " + limit.remaining + " attempt remaining today.", 401);
+        const exp = Date.now() + 12 * 36e5;
+        return out(JSON.stringify({ token: exp + "." + await sign(env, String(exp)) }), 200, "no-store");
+      } catch {
+        return err("Admin login is temporarily unavailable.", 503);
       }
-      await env.KV.delete(kI);
-      const exp = Date.now() + 12 * 36e5;
-      return out(JSON.stringify({ token: exp + "." + await sign(env, String(exp)) }), 200, "no-store");
     }
     const [exp, sig] = (req.headers.get("Authorization") || "").replace("Bearer ", "").split(".");
     if (!(exp && Date.now() < +exp && sig && eq(sig, await sign(env, exp)))) return err("Not logged in", 401);

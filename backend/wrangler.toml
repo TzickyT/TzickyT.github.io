@@ -14,3 +14,11 @@ LOGINS = "tzickyt,weecetx,SilenceArsenal,ThePoundOfFlesh,CamiYami,mashleytoo,KON
 STEAM_IDS = "4508340,2073850,1203220,252950,1422450,282030,2427700,582660,264140,109500,3321460,2767030,3405340,29720,113400"
 # Recommended: only your own site may call the Worker. Remove the # and put your site address:
 # ALLOWED_ORIGIN = "https://your-site-address"
+
+[[durable_objects.bindings]]
+name = "ADMIN_LOGIN_LIMIT"
+class_name = "AdminLoginLimit"
+
+[[migrations]]
+tag = "admin-login-limit-v1"
+new_sqlite_classes = ["AdminLoginLimit"]

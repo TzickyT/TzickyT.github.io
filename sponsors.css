@@ -5,3 +5,23 @@
 .sponsor-card p{color:var(--muted);margin:0 0 12px}
 .sponsor-card a{display:inline-block;color:#e3cfff;font-weight:600}
 .sponsor-empty{max-width:520px}
+
+
+/* Hero actions and section navigation */
+body .hero2 .txt {max-width:980px}
+body .hero2 h1 {max-width:510px}
+body .hero2 .hero-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+body .hero2 .hero-actions a {
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:8px 12px;border:1px solid #9364e4;border-radius:8px;
+ background:#6332b5;color:white;text-decoration:none;font:600 13px/1.4 Poppins,"Segoe UI",sans-serif;
+}
+body .hero2 .hero-actions a + a {background:#25193c;border-color:#644a87}
+body .hero2 .hero-actions a:hover {background:#7946cf}
+#sponsor-title,#rank-title,#recent-title {scroll-margin-top:85px}
+.sponsor-donate {margin:0 0 8px;font-size:14px}
+.sponsor-donate a {color:#dfc7ff;font-weight:600}
+@media(max-width:700px) {
+ body .hero2 h1 {max-width:calc(100% - 35px)}
+ body .hero2 .hero-actions a {font-size:12px}
+}
