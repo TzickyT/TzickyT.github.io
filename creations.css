@@ -1,0 +1,56 @@
+@font-face{font-family:Poppins;src:url("fonts/Poppins-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url("fonts/Poppins-SemiBold.ttf");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url("fonts/Poppins-Bold.ttf");font-weight:700;font-display:swap}
+@font-face{font-family:CreationDisplay;src:url("fonts/BarlowCondensed-Bold.ttf");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#0d0a1e;--panel:#1d1531;--line:#503577;--accent:#b17aff;--muted:#d0c0eb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:radial-gradient(ellipse at 50% 24%,#20123c,transparent 58%) fixed,var(--bg);color:#fff;font:400 15px/1.6 Poppins,"Segoe UI",sans-serif}
+a{color:#d8baff}a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.creation-wrap{width:min(100% - 32px,1040px);margin:0 auto;padding:42px 0 64px}
+.creation-wrap section+section{margin-top:42px}
+.creation-heading{display:flex;align-items:center;gap:18px}
+.creation-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#7856aa,transparent)}
+.creation-heading h2{margin:0;font:700 clamp(28px,3vw,40px)/1 CreationDisplay,"Arial Narrow",sans-serif;letter-spacing:.025em;text-transform:uppercase}
+.creation-intro{margin:8px 0 18px;color:var(--muted)}
+.creation-list,.idea-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.creation-card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-width:0}
+.creation-card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(230px,33%) minmax(0,1fr)}
+.creation-art{width:100%;height:160px;display:block;object-fit:cover;background:#2d1c48}
+.featured .creation-art{height:100%;min-height:220px}
+.creation-copy{padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.creation-copy h3{margin:0;font-size:21px;line-height:1.3}
+.creation-copy p{margin:0;color:var(--muted)}
+.creation-tag{display:inline-block;border:1px solid #74549e;border-radius:20px;padding:3px 9px;color:#e2caff;background:#382253;font-size:11px;font-weight:600}
+.creation-tags{display:flex;gap:5px;flex-wrap:wrap}
+.creation-copy .creation-link,.creation-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#6332b5;border:1px solid #9364e4;border-radius:8px;padding:8px 12px;color:#fff;font-weight:600;font-size:13px}
+.creation-copy .creation-link{margin-top:6px}
+.creation-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.creation-actions a+a{background:#25193c;border-color:#644a87}
+.creation-actions a:hover,.creation-link:hover{filter:brightness(1.2)}
+.idea-card{border-left:3px solid #b17aff}
+.creation-empty{grid-column:1/-1;background:var(--panel);border:1px dashed #69488f;border-radius:14px;padding:20px;color:var(--muted)}
+.creation-empty h3{color:#fff;margin:0 0 6px;font-size:19px}
+.creation-empty p{margin:0}
+.creation-copy details{color:var(--muted);width:100%;overflow-wrap:anywhere}
+.creation-copy summary{cursor:pointer;color:#d9bdff;font-weight:600}
+.creation-copy .full-text{white-space:pre-wrap;margin-top:8px}
+@media(max-width:700px){
+ .creation-wrap{padding-top:26px}
+ .creation-list,.idea-list,.creation-card.featured{grid-template-columns:1fr}
+ .featured .creation-art{height:auto;min-height:0;aspect-ratio:16/9}
+ .creation-copy{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+.creation-menu-toggle{display:none}
+@media(max-width:1100px){
+ .top.site-chrome-header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:8px 16px}
+ .top.site-chrome-header .logo{height:36px}
+ .top.site-chrome-header .creation-menu-toggle{display:block;color:white;background:#382252;border:1px solid #7957a8;border-radius:8px;padding:8px 12px;font:600 14px Poppins, sans-serif;cursor:pointer}
+ .top.site-chrome-header nav{display:none;width:100%;overflow:visible}
+ .top.site-chrome-header.is-open nav{display:block}
+ .top.site-chrome-header nav ul{display:flex;flex-wrap:wrap;justify-content:flex-start;min-width:0;gap:3px}
+ .top.site-chrome-header nav a{padding:9px 10px}
+}

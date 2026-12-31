@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="media/tz-favicon.png">
+<title>Creations editor | TzickyT</title>
+<link rel="stylesheet" href="creations.css">
+<style>
+main{max-width:760px;margin:32px auto;padding:16px}h1{margin-bottom:4px}p{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input,select,textarea,button{font:inherit;color:#fff;background:#171226;border:1px solid #604781;border-radius:8px;padding:9px;box-sizing:border-box}
+input:not([type=file]),select,textarea{width:100%}textarea{resize:vertical}
+button{cursor:pointer;background:#6332b5;margin:8px 5px 0 0}button:disabled{opacity:.5;cursor:wait}
+#status{white-space:pre-wrap}#cover-preview{max-width:100%;max-height:180px;border-radius:8px}
+</style></head><body><main>
+<a href="creations.html">← Creations</a><h1>Creations editor</h1>
+<p>Manage AI-assisted games and original ideas separately.</p>
+<section class="panel"><h2>Entries</h2><label for="existing">Choose an entry</label>
+<select id="existing"><option value="">New entry</option></select><button id="open">Open entry</button></section>
+<section class="panel"><h2>Entry details</h2>
+<label for="type">Collection</label><select id="type"><option value="ai">AI Creations</option><option value="idea">Original Ideas</option></select>
+<label for="title">Title</label><input id="title">
+<label for="description">Short description</label><textarea id="description" rows="3"></textarea>
+<label for="body">Project details or idea</label><textarea id="body" rows="6"></textarea>
+<label for="status-field">Status</label><input id="status-field" placeholder="Released, In development, Concept…">
+<label for="tags">Tags</label><input id="tags" placeholder="Action, Survival">
+<label for="url">Project link (optional)</label><input id="url" type="url" placeholder="https://">
+<label for="image">Cover image (optional, up to 5 MB)</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<p><img id="cover-preview" alt="Cover preview" hidden></p>
+<button id="stage">Save to draft</button><button id="remove">Remove selected entry</button>
+</section>
+<section class="panel"><h2>Publish</h2>
+<p>Use a fine-grained GitHub token with Contents read and write access to TzickyT/TzickyT.github.io. The token stays in memory.</p>
+<label for="token">GitHub token</label><input id="token" type="password" autocomplete="off">
+<button id="reload">Load latest from GitHub</button><button id="publish">Publish drafts</button>
+<p id="status" role="status" aria-live="polite"></p>
+</section></main>
+<script src="creations-data.js"></script><script src="creations-admin.js"></script>
+</body></html>
