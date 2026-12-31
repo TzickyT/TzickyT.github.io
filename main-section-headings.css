@@ -1,0 +1,60 @@
+@font-face {
+  font-family: SiteSectionDisplay;
+  src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Match the left-aligned headings and trailing rule on the Games page. */
+main > .page:not(#p-chatvoice):not(#p-clipfinder):is(#p-setup,#p-gallery,#p-blog,#p-faq,#p-contact) :is(.title,.sec,.sech),
+.creation-heading,
+.sponsor-section .toolbar,
+section[aria-labelledby="rank-title"] .toolbar,
+#recent-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  text-align: left;
+}
+
+main > .page:not(#p-chatvoice):not(#p-clipfinder):is(#p-setup,#p-gallery,#p-blog,#p-faq,#p-contact) :is(.title,.sec)::before {
+  display: none;
+}
+
+main > .page:not(#p-chatvoice):not(#p-clipfinder):is(#p-setup,#p-gallery,#p-blog,#p-faq,#p-contact) :is(.title,.sec) h2,
+main > .page:not(#p-chatvoice):not(#p-clipfinder):is(#p-setup,#p-gallery,#p-blog,#p-faq,#p-contact) .sech,
+.creation-heading h2,
+.sponsor-section .toolbar h2,
+section[aria-labelledby="rank-title"] .toolbar h2,
+#recent-title {
+  margin: 0;
+  color: #fff;
+  font: 700 clamp(28px, 3.2vw, 42px)/1 SiteSectionDisplay, "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+main > .page:not(#p-chatvoice):not(#p-clipfinder):is(#p-setup,#p-gallery,#p-blog,#p-faq,#p-contact) :is(.title,.sec,.sech)::after,
+.creation-heading::after,
+.sponsor-section .toolbar::after,
+section[aria-labelledby="rank-title"] .toolbar::after,
+#recent-title::after {
+  content: "";
+  display: block;
+  flex: 1 1 24px;
+  min-width: 16px;
+  height: 1px;
+  background: linear-gradient(90deg, #a778ff, #463365 70%, transparent);
+  transform: none;
+}
+
+section[aria-labelledby="rank-title"] .toolbar::after { order: 1; }
+section[aria-labelledby="rank-title"] .toolbar label { order: 2; }
+
+@media (max-width: 600px) {
+  main > .page:not(#p-chatvoice):not(#p-clipfinder):is(#p-setup,#p-gallery,#p-blog,#p-faq,#p-contact) :is(.title,.sec,.sech),
+  .creation-heading, .sponsor-section .toolbar,
+  section[aria-labelledby="rank-title"] .toolbar, #recent-title { gap: 10px; }
+  section[aria-labelledby="rank-title"] .toolbar { flex-wrap: wrap; }
+}
