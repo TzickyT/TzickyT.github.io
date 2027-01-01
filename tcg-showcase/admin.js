@@ -1,82 +1,58 @@
 (() => {
-  const $=id=>document.getElementById(id),op=window.OnePieceCollection,pk=window.PokemonCollection;
-  const oneGroups=op.catalog();
-  const arcs=window.ONE_PIECE_ARCS||{};
-  function arcFor(g){
-    const card=op.chosen(g,selections)||g.versions[0];
-    return window.OnePieceArcs.arcFor(g.name,card?.id);
-  }
-  let game='pokemon',page=1,current=null,selected='',selections=op.readDraft()||op.published();
-  const dialog=$('op-dialog'),size=48;
-  function node(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
-  function owned(g){return game==='pokemon'?pk.chosen(g):op.chosen(g,selections);}
-  const arcSelect=$('admin-arc');
-  for(const arc of [...Object.keys(arcs),'Unassigned']){
-    const option=node('option',arc);option.value=arc;arcSelect.append(option);
-  }
-  arcSelect.onchange=()=>{page=1;render();};
+  const $=id=>document.getElementById(id),op=window.OnePieceCollection,editor=window.OnePieceEditor;
+  const pk=window.PokemonCollection,el=window.OnePieceGallery.el,arcs=[...Object.keys(window.ONE_PIECE_ARCS),'Unassigned'];
+  let game='pokemon',page=1;
+  const size=48,arcSelect=$('admin-arc');
+  for(const arc of arcs){const o=el('option',arc);o.value=arc;arcSelect.append(o);}
+  function entries(g){return editor.forGroup(g);}
+  function owned(g){return game==='pokemon'?pk.chosen(g):entries(g).length>0;}
   function render(){
     const query=$('admin-search').value.trim().toLowerCase(),filter=$('admin-filter').value;
     const arcFilter=game==='onepiece'?arcSelect.value:'all';
-    const groups=(game==='pokemon'?pk.groups:oneGroups).filter(g=>{
-      const arc=game==='onepiece'?arcFor(g):'';
-      const searchable=g.name+' '+g.versions.map(v=>v.name+' '+v.id+' '+(v.set||'')).join(' ')+' '+arc;
-      return searchable.toLowerCase().includes(query)&&(filter==='all'||(filter==='owned')===!!owned(g))&&(arcFilter==='all'||arcFilter===arc);
+    const all=game==='pokemon'?pk.groups:op.catalog();
+    const groups=all.filter(g=>{
+      const story=game==='onepiece'?[op.arcFor(g,g.versions[0]),...entries(g).map(r=>r.arc)]:[];
+      const search=(g.name+' '+g.versions.map(v=>v.name+' '+v.id+' '+(v.set||'')).join(' ')+' '+story.join(' ')).toLowerCase();
+      return search.includes(query)&&(filter==='all'||(filter==='owned')===!!owned(g))&&
+        (arcFilter==='all'||story.includes(arcFilter));
     });
     const pages=Math.max(1,Math.ceil(groups.length/size));page=Math.min(page,pages);
     const list=$('admin-list');list.replaceChildren();
     for(const g of groups.slice((page-1)*size,page*size)){
-      const card=owned(g),v=card || (game==='pokemon'?pk.display(g):g.versions[0]);
-      const b=node('button');b.type='button';b.className='admin-entry';
-      if(v?.image){const img=node('img');img.src=v.image;img.alt='';img.loading='lazy';b.append(img);}
-      const info=node('span');info.append(node('strong',g.name),node('small',card?'Owned · '+card.id:'Not owned'));if(game==='onepiece')info.append(node('small',arcFor(g)));b.append(info);
+      const recs=game==='onepiece'?entries(g):[];
+      const v=game==='pokemon'?(pk.chosen(g)||pk.display(g)):(recs.map(r=>op.resolve(r)?.card).find(Boolean)||g.versions[0]);
+      const b=el('button');b.type='button';b.className='admin-entry';
+      if(v?.image){const img=el('img');img.src=v.image;img.alt='';img.loading='lazy';b.append(img);}
+      const info=el('span');info.append(el('strong',g.name),el('small',game==='pokemon'?(owned(g)?'Owned · '+pk.chosen(g).id:'Not owned'):(recs.length?recs.length+' saved cards':'No saved cards')));
+      if(game==='onepiece')info.append(el('small',op.arcFor(g,g.versions[0])));
+      b.append(info);
       b.onclick=()=>{
-        if(game==='pokemon')pk.open(g.dex,saved=>{render();$('admin-status').textContent=saved?'Selection saved in this browser.':'Browser storage unavailable. Export to keep changes.';});
-        else {current=g;selected=card?.key||'';$('op-title').textContent=g.name;$('op-search').value='';versions();dialog.showModal();}
-      };list.append(b);
+        const done=ok=>{render();if(!ok)$('admin-status').textContent='Storage unavailable. Export to keep changes.';};
+        if(game==='pokemon')pk.open(g.dex,done);
+        else editor.open(g,arcFilter==='all'?null:arcFilter,done);
+      };
+      list.append(b);
     }
-    $('admin-status').textContent=groups.length+' entries · '+(game==='pokemon'?pk.groups:oneGroups).filter(g=>!!owned(g)).length+' owned';
+    $('admin-status').textContent=groups.length+' characters · '+all.filter(g=>!!owned(g)).length+' with saved cards';
     $('page').textContent=page+' / '+pages;$('prev').disabled=page===1;$('next').disabled=page===pages;
   }
-  function versions(){
-    const q=$('op-search').value.toLowerCase(),list=$('op-versions');list.replaceChildren();
-    for(const v of current.versions){
-      if(!(v.name+' '+v.id+' '+v.set).toLowerCase().includes(q))continue;
-      const b=node('button');b.type='button';b.dataset.key=v.key;b.setAttribute('aria-pressed',String(selected===v.key));
-      const img=node('img');img.src=v.image;img.alt='';img.loading='lazy';b.append(img,node('strong',v.id),node('small',v.set||''));
-      b.onclick=()=>{selected=v.key;$('op-save').disabled=false;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.key===selected)));};list.append(b);
-    }
-    $('op-save').disabled=!selected;
-  }
-  function saveOne(key){
-    if(key)selections[current.key]=key;else delete selections[current.key];
-    const saved=op.writeDraft(selections);dialog.close();render();
-    if(!saved)$('admin-status').textContent='Browser storage unavailable. Export to keep changes.';
-  }
-  $('op-close').onclick=()=>dialog.close();$('op-clear').onclick=()=>saveOne('');$('op-save').onclick=()=>saveOne(selected);
-  $('op-search').oninput=versions;
-  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{
-    game=b.dataset.game;page=1;$('admin-search').value='';$('admin-filter').value='all';
+  function switchGame(next){
+    game=next;page=1;$('admin-search').value='';$('admin-filter').value='all';
     $('admin-arc-tools').hidden=game!=='onepiece';arcSelect.value='all';
     const url=new URL(location.href);url.searchParams.set('game',game);history.replaceState(null,'',url);
     document.querySelectorAll('.studio-nav a').forEach(a=>{
       if(a.textContent.trim()==='Pokémon'||a.textContent.trim()==='One Piece'){
-        const active=a.textContent.trim()===(game==='onepiece'?'One Piece':'Pokémon');
-        if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+        if(a.textContent.trim()===(game==='onepiece'?'One Piece':'Pokémon'))a.setAttribute('aria-current','page');
+        else a.removeAttribute('aria-current');
       }
     });
     $('admin-search').placeholder=game==='pokemon'?'Search Pokémon':'Search characters or arcs';
-    document.querySelectorAll('[data-game]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();
-  });
-  $('admin-search').oninput=$('admin-filter').onchange=()=>{page=1;render();};
+    document.querySelectorAll('[data-game]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.game===game)));
+    render();
+  }
+  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>switchGame(b.dataset.game));
+  $('admin-search').oninput=$('admin-filter').onchange=arcSelect.onchange=()=>{page=1;render();};
   $('prev').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};
-  $('admin-export').onclick=()=>{
-    if(game==='pokemon'){pk.exportSelections();return;}
-    const url=URL.createObjectURL(new Blob(['window.ONE_PIECE_SELECTIONS = '+JSON.stringify(selections,null,2)+';\n'],{type:'text/javascript'}));
-    const a=node('a');a.href=url;a.download='onepiece-owned.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-  };
-  const initialGame=new URLSearchParams(location.search).get('game');
-  if(initialGame==='onepiece'){
-    document.querySelector('[data-game="onepiece"]').click();
-  }else render();
+  $('admin-export').onclick=()=>game==='pokemon'?pk.exportSelections():editor.exportFile();
+  if(new URLSearchParams(location.search).get('game')==='onepiece')switchGame('onepiece');else render();
 })();
