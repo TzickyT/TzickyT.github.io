@@ -37,3 +37,6 @@ body:not(:has(#p-admin.on)) #tz-admin-header-nav { display: none; }
 .tz-backup summary small { margin-left: auto; }
 @media(max-width: 760px) { .tz-admin-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 490px) { .tz-admin-grid { grid-template-columns: 1fr; } #p-admin .tz-admin-card { min-height: 82px; } }
+
+#p-admin .tz-admin-card { text-decoration:none; cursor:pointer; font:inherit; }
+#p-admin a.tz-admin-card { color:#fff; }
