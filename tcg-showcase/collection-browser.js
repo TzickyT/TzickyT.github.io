@@ -27,7 +27,7 @@
     }
   }
   function arcFor(name) {
-    return lookup.get(normalize(name)) || 'Unassigned';
+    return window.OnePieceArcs.arcFor(name);
   }
   function groupName(c) { return mode === 'onepiece' ? c.arc : c.category; }
   function pokemonCard(c) {

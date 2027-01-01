@@ -1,16 +1,10 @@
 (() => {
   const $=id=>document.getElementById(id),op=window.OnePieceCollection,pk=window.PokemonCollection;
   const oneGroups=op.catalog();
-  const arcs=window.ONE_PIECE_ARCS||{}, overrides=window.ONE_PIECE_CARD_ARCS||{};
-  const arcLookup=new Map();
-  const normalizeArcName=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-  for(const [arc,names] of Object.entries(arcs)){
-    for(const name of names){const key=normalizeArcName(name);if(!arcLookup.has(key))arcLookup.set(key,arc);}
-  }
+  const arcs=window.ONE_PIECE_ARCS||{};
   function arcFor(g){
     const card=op.chosen(g,selections)||g.versions[0];
-    const override=overrides[String(card?.id||'').toUpperCase()];
-    return Object.hasOwn(arcs,override)?override:arcLookup.get(normalizeArcName(g.name))||'Unassigned';
+    return window.OnePieceArcs.arcFor(g.name,card?.id);
   }
   let game='pokemon',page=1,current=null,selected='',selections=op.readDraft()||op.published();
   const dialog=$('op-dialog'),size=48;

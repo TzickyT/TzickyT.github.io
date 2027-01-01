@@ -68,3 +68,68 @@ window.ONE_PIECE_ARCS["Films & specials"] = ["Uta","Shiki","Zephyr","Douglas Bul
 // Override individual card IDs when a card depicts a different arc.
 // Example: { "OP01-001": "Romance Dawn" }
 window.ONE_PIECE_CARD_ARCS = {};
+
+
+// Reviewed story placements. The editor uses one main arc per character.
+// Manga debut is used for new entries when the character is also named in
+// the corresponding arc summary. Existing major-role placements are retained
+// where a brief cameo or flashback occurs in an earlier arc.
+// References: https://onepiecewiki.org/arcs and
+// https://onepiecewiki.org/characters/morgan
+const reviewedPlacements = {
+  "Romance Dawn": ["Morgan","Captain Morgan","Axe-Hand Morgan","Rika","Ripper","Koushirou","Kuina","Luffy","Zoro","Koby","Monster"],
+  "Orange Town": ["Nami"],
+  "Syrup Village": ["Gaimon","Merry","Usopp's Pirate Crew","Sarfunkel"],
+  "Baratie": ["Johnny","Yosaku"],
+  "Arlong Park": ["Bell-mere"],
+  "Loguetown": ["Carmen","Stainless","Yu","Brannew","Hanger"],
+  "Whisky Peak": ["Mr. 8","Ms. Monday","Miss Monday","Mr.Beans","Miss.Katherina"],
+  "Little Garden": ["Mr. 3","Miss Goldenweek","Ms.Friday"],
+  "Reverse Mountain": ["Ms. Wednesday","Miss Wednesday"],
+  "Drum Island": ["Dr. Kureha","Dr. Hiriluk","Chessmarimo","Lapins","Robson"],
+  "Alabasta": ["Hina","Miss Father's Day","Ms. Father's Day","Mr. 7","Mr. Prince","Mr. 0","Super Spot-Billed Duck Troops","Eyelashes","Kung Fu Jugon","Miss Olive","Octopako","Sea Cat","Terracotta","Toh-Toh","Bananagator","Accelegator"],
+  "Jaya": ["Marshall D. Teach","Blackbeard"],
+  "Skypiea": ["Braham","Nola","Yama","Kamakiri","Raki","Seto","Genbo","Fuza","Kotori","Hotori","Magura","South Bird"],
+  "Long Ring Long Land": ["Monda","Tonjit","Capote","Goro","Itomimizu"],
+  "Water 7": ["T-Bone","Wanze","Yokozuna","Hattori","Funkfreed","Zambai","Kiwi","Mozu","Klabautermann","The Franky Family"],
+  "Enies Lobby": ["Kumadori","Spandam","Fukurou","Jabra","Sogeking","Onigumo","Baskerville","Doberman","Jerry","Moocy","Pirates Docking Six","Sodomu","Spandine","Strawberry","Yamakaji","Professor Clover","All-Hunt Grount","Nico Olvia","Berry Good","Shu"],
+  "Post-Enies Lobby": ["Banban","Bogard"],
+  "Thriller Bark": ["Cerberus","Dr. Hogback","Hildon","Inuppe","Spoil","Yorki","Captain John","Ganzui","Kumacy","Margarita","The Risky Brothers"],
+  "Sabaody Archipelago": ["Stansen","Shachi","Penguin","Heat","Eustass Kid","Kid","Trafalgar Law","Law","Borsalino","Kizaru","Bingoh","Humandrill","Saint Charlos","Saint Shalria","Saint Rosward","Saint Jalmac","The Macro Gang"],
+  "Amazon Lily": ["Aphelandra","Heracles","Sweetpea","Ran","Rindo","Salome","Miss Sarahebi"],
+  "Impel Down": ["Domino","Saldeath","Sphinx","Bunny Joe","Blugori","Howling Gab","Minochihuahua","Minokoala","Minorhinoceros","Minozebra","Prisoner of Impel Down"],
+  "Marineford": ["Portgas D. Ace","Ace","Avalo Pizarro","Bastille","A.O.","Elmy","John Giant","McGuy"],
+  "Post-War": ["Curly Dadan","Dadan","Sterry","Outlook III","Portgas.D.Rouge","Haredas"],
+  "Fish-Man Island": ["Surume","Wadatsumi","Hyouzou","Ishilly","Mamboshi","Saint Mjosgard","Gyro"],
+  "Punk Hazard": ["Gastino","Clone Soldier","Dragon Number Thirteen","General Franky","Chadros.Higelyges","Scotch"],
+  "Dressrosa": ["Kanjuro","Kurozumi Kanjuro","Koala","Donquixote Doflamingo","Doflamingo","Jesus Burgess","Chinjao","Elizabello II","Orlumbus","Riku Doldo III","Violet","Lucy","Bian","Blue Gilly","Bobby Funk","Joseph","Kelly Funk","Suleiman","Russian","Donquixote Rosinante","Rosinante","Gladius","Machvise","Lao.G","Giolla","Sugar","Hakuba","Gyats","Maynard","Raise Max","Scarlet","Schneider","Sweet 3 Generals","Twenty Doctors","Fighting Fish","Gismonda","Trafalgar Lammy"],
+  "Zou": ["Raizo","Jack","Miyagi","Roddy","Tristan","Vito","Milky","Sheepshead","Taralan","Edward Weevil"],
+  "Whole Cake Island": ["Charlotte Amande","Charlotte Chiffon","Charlotte Pudding","Pudding","Charlotte Cracker","Charlotte Smoothie","Charlotte Perospero","Charlotte Brulee","Charlotte Daifuku","Charlotte Oven","Charlotte Opera","Charlotte Mont-d'or","Pound","Morgans","Baron Tamago","Bobbin the Disposer","Charlotte Anana","Charlotte Angel","Charlotte Bavarois","Charlotte Compote","Charlotte Custard","Charlotte Galette","Charlotte Moscato","Charlotte Poire","Charlotte Snack","Cosette","Dice","Gotti","Kingbaum","Linlin","Olin","Prometheus","Rabiyan","Randolph","Vinsmoke Sora"],
+  "Reverie": ["Peachbeard","Aramaki","Gion","Tokikake"],
+  "Wano Country": ["Babanuki","Bao Huang","Kouzuki Sukiyaki","Kouzuki Toki","Kurozumi Higurashi","Kurozumi Semimaru","Fukurokuju","Toko","Urashima","Tenguyama Hitetsu","Komurasaki","Kyoshirou","Daifugo","Dobon","Fourtricks","Fra-Nosuke","Guernica","Gyukimaru","Hera","Ice Oni","Hamlet","Kyo","Komachiyo","Lapins","Lead Performers","Luffy-Tarou","Maria Onion Bear","Mountain God","O-Nami","O-Robi","Otsuru","Poker","Rokki","Shimotsuki Kouzaburou","Shimotsuki Ushimaru","Soba Mask","Solitaire","Speed","Tonoyasu","Urashima","Uzuki Tempura"],
+  "Egghead": ["Emet","S-Bear","S-Hawk","S-Shark","Ginny","Vega Force 01","Alpha","Bluegrass","Five Elders","Prince Grus","St. Ethanbaron V. Nusjuro","St. Jaygarcia Saturn","St. Marcus Mars","St. Shepherd Ju Peter","St. Topman Warcury"],
+  "Elbaf": ["Ripley","Scopper Gaban","Saint Gunko","Saint Shamrock","Saint Killingham","Saint Sommers","Bonk Punch","Gerd","Goldberg","Rodo"],
+  "Films & specials": ["Baron Omatsuri","Buena Festa","Byrnndi World","Douglas Bullet","Dr. Indigo","Gasparde","Gild Tesoro","Mad Treasure","Saga","Shuraiya","Zephyr","Tot Musica"]
+};
+// Normalize set-number suffixes used by some card entries as well as punctuation.
+window.OnePieceArcs = (() => {
+  const normalize = value => String(value || '')
+    .replace(/\s+-\s*[A-Z]{1,5}\d{0,3}-\d{2,4}$/i,'')
+    .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  const lookup = new Map();
+  for (const [arc,names] of Object.entries(window.ONE_PIECE_ARCS)) {
+    for (const name of names) if (!lookup.has(normalize(name))) lookup.set(normalize(name),arc);
+  }
+  for (const [arc,names] of Object.entries(reviewedPlacements)) {
+    if (!Object.hasOwn(window.ONE_PIECE_ARCS,arc)) continue;
+    for (const name of names) lookup.set(normalize(name),arc);
+  }
+  return {
+    normalize,
+    arcFor(name,cardId) {
+      const override=window.ONE_PIECE_CARD_ARCS?.[String(cardId || '').toUpperCase()];
+      return Object.hasOwn(window.ONE_PIECE_ARCS,override) ? override : lookup.get(normalize(name)) || 'Unassigned';
+    }
+  };
+})();
+
