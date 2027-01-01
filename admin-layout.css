@@ -1,0 +1,67 @@
+@font-face {
+  font-family:CreationDisplay; src:url("fonts/BarlowCondensed-Bold.ttf"); font-weight:700; font-display:swap;
+}
+body.admin-studio {
+  color-scheme:dark;
+  --deep:#100c20; --bg:#100c20; --panel:#211632; --line:#523a73;
+  --accent:#b58aff; --accent2:#d5b9ff; --ink:#fff; --muted:#d0c0eb;
+  margin:0; min-height:100vh; color:var(--ink);
+  background:radial-gradient(ellipse at 50% 20%,#24143d 0%,transparent 62%) fixed,var(--bg);
+  font:400 15px/1.6 Poppins,"Segoe UI",Arial,sans-serif;
+}
+.admin-studio .studio-bar {
+  background:#171126; border-bottom:1px solid #554078;
+}
+.admin-studio .studio-bar-inner {
+  width:min(1100px,100%); margin:auto; padding:10px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+.admin-studio .studio-brand {
+  color:#fff; text-decoration:none; font:700 25px/1 CreationDisplay,"Arial Narrow",Arial,sans-serif;
+  letter-spacing:.03em;
+}
+.admin-studio .studio-nav,.admin-studio .studio-extra { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.admin-studio .studio-nav a,.admin-studio .studio-extra a {
+  color:#ded0f7; text-decoration:none; padding:7px 12px; border:1px solid transparent;
+  border-radius:8px; font-size:14px; font-weight:600;
+}
+.admin-studio .studio-nav a:hover,.admin-studio .studio-extra a:hover,
+.admin-studio .studio-nav a[aria-current=page] { background:#392455; border-color:#7955aa; color:#fff; }
+.admin-studio .studio-extra {
+  width:min(1040px,calc(100% - 32px)); margin:12px auto 0;
+}
+.admin-studio main,.admin-studio .admin-wrap,.admin-studio .editor {
+  width:min(1040px,calc(100% - 32px)); max-width:none; margin:0 auto;
+  padding:clamp(20px,4vw,42px) 0 56px;
+}
+.admin-studio h1,.admin-studio .editor-header h1,.admin-studio .admin-wrap h1 {
+  font:700 clamp(32px,5vw,52px)/1.08 CreationDisplay,"Arial Narrow",Arial,sans-serif;
+  letter-spacing:.025em; color:#fff; margin:6px 0 10px;
+}
+.admin-studio h2 { color:#fff; line-height:1.25; }
+.admin-studio p { color:var(--muted); }
+.admin-studio .panel,.admin-studio .editor-list,.admin-studio .editor-detail {
+  background:linear-gradient(135deg,#281946,#1a132e);
+  border:1px solid var(--line); border-radius:14px; padding:clamp(16px,3vw,24px);
+}
+.admin-studio .panel { margin:16px 0; }
+.admin-studio .editor-header { border-color:var(--line); }
+.admin-studio label { color:#e4d8fa; font-weight:600; }
+.admin-studio input:not([type=checkbox]):not([type=radio]),.admin-studio select,.admin-studio textarea {
+  color:#fff; background:#191226; border:1px solid #604781; border-radius:8px;
+}
+.admin-studio button,.admin-studio .btn,.admin-studio .action {
+  color:#fff; background:#6834c0; border:1px solid #925cf0; border-radius:8px;
+}
+.admin-studio button:hover,.admin-studio .btn:hover,.admin-studio .action:hover { background:#8047dc; }
+.admin-studio :focus-visible { outline:2px solid #cba7ff; outline-offset:3px; }
+.admin-studio .admin-tabs button[aria-pressed=true],
+.admin-studio .editor-list #names button[aria-current=true] { background:#392455; border-color:#a47aff; color:#fff; }
+.admin-studio .admin-list { gap:12px; }
+.admin-studio .editor-preview { background:#150e25; border:1px solid var(--line); }
+.admin-studio .editor-detail { top:16px; }
+@media(max-width:600px) {
+  .admin-studio .studio-bar-inner { padding:10px 16px; gap:8px; }
+  .admin-studio .studio-nav a,.admin-studio .studio-extra a { padding:6px 9px; font-size:13px; }
+  .admin-studio main,.admin-studio .admin-wrap,.admin-studio .editor { width:calc(100% - 24px); }
+}
