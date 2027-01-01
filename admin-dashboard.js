@@ -9,7 +9,7 @@
   ];
   const editors = [
     ['Pokémon','Manage Pokémon cards.','tcg-showcase/admin.html'],
-    ['One Piece','Manage One Piece cards.','tcg-showcase/onepiece-admin.html'],
+    ['One Piece','Manage One Piece cards.','tcg-showcase/admin.html?game=onepiece'],
     ['Magic decks','Create and update Magic decks.','tcg-showcase/magic-admin.html'],
     ['Creations','Manage creations and ideas.','creations-admin.html']
   ];

@@ -1,0 +1,5 @@
+.admin-arc-tools:not([hidden]) { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 18px; }
+.admin-arc-tools[hidden] { display:none !important; }
+.admin-arc-tools label { color:#e4d8fa; font-weight:600; }
+.admin-arc-tools select { color:#fff; background:#191226; border:1px solid #604781; border-radius:8px; padding:10px 14px; min-width:min(230px,100%); }
+.admin-arc-tools select:focus-visible { outline:2px solid #cba7ff; outline-offset:3px; }
