@@ -12,8 +12,14 @@
     const all=game==='pokemon'?pk.groups:op.catalog();
     const groups=all.filter(g=>{
       const story=game==='onepiece'?[op.arcFor(g,g.versions[0]),...entries(g).map(r=>r.arc)]:[];
-      const search=(g.name+' '+g.versions.map(v=>v.name+' '+v.id+' '+(v.set||'')).join(' ')+' '+story.join(' ')).toLowerCase();
-      return search.includes(query)&&(filter==='all'||(filter==='owned')===!!owned(g))&&
+      const normalize=value=>String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+      const search=game==='onepiece'
+        ? [g.name,...story,...g.versions.map(v=>v.id)].map(normalize)
+        : [g.name,...g.versions.map(v=>v.name+' '+v.id+' '+(v.set||''))].map(x=>x.toLowerCase());
+      const matches=game==='onepiece'
+        ? search.some(value=>value.includes(normalize(query)))
+        : search.some(value=>value.includes(query));
+      return matches&&(filter==='all'||(filter==='owned')===!!owned(g))&&
         (arcFilter==='all'||story.includes(arcFilter));
     });
     const pages=Math.max(1,Math.ceil(groups.length/size));page=Math.min(page,pages);

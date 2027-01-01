@@ -3,7 +3,7 @@
   const {el,button,modal,imageButton}=G;
   let records=api.readDraft() || api.published();
   const arcs=[...Object.keys(window.ONE_PIECE_ARCS),'Unassigned'];
-  const forGroup=g=>records.filter(r=>r.character===g.key && api.resolve(r));
+  const forGroup=g=>records.filter(r=>api.key(r.character)===g.key && api.resolve(r));
   function persist(){return api.writeDraft(records);}
   function place(g,v,preferred,existing,done) {
     const d=modal('Save '+g.name+' · '+v.id);
@@ -15,7 +15,7 @@
     const confirm=button('Save to '+select.value,()=>{
       const arc=select.value;
       if(existing){existing.arc=arc;}
-      else if(!records.some(r=>r.character===g.key && r.card===v.key && r.arc===arc))
+      else if(!records.some(r=>api.key(r.character)===g.key && r.card===v.key && r.arc===arc))
         records.push({character:g.key,card:v.key,arc});
       const saved=persist();d.close();done(saved);
     });

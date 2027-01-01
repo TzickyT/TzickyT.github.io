@@ -3,7 +3,7 @@
     .replace(/\s+-\s*[A-Z]{1,5}\d{0,3}-\d{2,4}\s*$/i,'').trim();
   const rawKey = name => clean(name).toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-  const aliases = {luffy:'Monkey D. Luffy',zoro:'Roronoa Zoro',robin:'Nico Robin',
+  const aliases = {monkeydluffy:'Monkey D. Luffy',luffytarou:'Monkey D. Luffy',luffy:'Monkey D. Luffy',zoro:'Roronoa Zoro',robin:'Nico Robin',
     chopper:'Tony Tony Chopper',law:'Trafalgar Law',kid:'Eustass Kid',
     blackbeard:'Marshall D. Teach',morgan:'Axe-Hand Morgan'};
   const canonical = name => aliases[rawKey(name)] || clean(name);
@@ -58,7 +58,7 @@
     return readDraft() || published();
   }
   function resolve(record) {
-    const group=catalog().find(g=>g.key===record.character);
+    const group=catalog().find(g=>g.key===key(record.character));
     const card=group?.versions.find(v=>v.key===record.card);
     return group && card ? {group,card,arc:record.arc || arcFor(group,card)} : null;
   }
@@ -70,3 +70,4 @@
   }
   window.OnePieceCollection={clean,key,versionKey,catalog,arcFor,published,readDraft,writeDraft,preview,resolve,exportSelections};
 })();
+
